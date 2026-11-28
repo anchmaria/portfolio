@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Календарь сезонов аюрведы 2026–27</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Golos+Text:wght@400;500;600&family=Tiro+Devanagari+Sanskrit:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Тёплая палитра: куркума, шафран, глина; сезоны — свои оттенки. Макет: шкала года сверху, ниже навигация год→сезон→фаза→неделя→день */
+  --paper:#f5eee2; --card:#fffaf2; --ink:#2f241d; --muted:#7a6a5c; --line:#e3d6c3;
+  --accent:#b8561b; --accent-soft:#f3dcc6; --warn:#a33a2c; --warn-soft:#f7e0da; --ok:#4f7a3a;
+  --display:"Cormorant Garamond", "Times New Roman", serif;
+  --body:"Golos Text", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --skt:"Tiro Devanagari Sanskrit", "Cormorant Garamond", serif;
+  --vasanta:#6f9a4a; --grishma:#d9822b; --varsha:#4f7f8c; --sharad:#c39a2a; --hemanta:#8e3d48; --shishira:#5d6a9e;
+  --uttara:#e9c98f; --dakshina:#c9a27e;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#1b1511; --card:#251d17; --ink:#efe4d4; --muted:#ab9a88; --line:#3d3128;
+    --accent:#e48a45; --accent-soft:#4a2e1b; --warn:#ec8a7a; --warn-soft:#4a2520; --ok:#9cc27f;
+    --uttara:#6b5330; --dakshina:#5a4130; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#1b1511; --card:#251d17; --ink:#efe4d4; --muted:#ab9a88; --line:#3d3128;
+  --accent:#e48a45; --accent-soft:#4a2e1b; --warn:#ec8a7a; --warn-soft:#4a2520; --ok:#9cc27f;
+  --uttara:#6b5330; --dakshina:#5a4130; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:20px 20px 60px;display:flex;flex-direction:column;gap:18px}
+header.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between}
+h1{font-family:var(--display);font-weight:600;font-size:34px;line-height:1.05;margin:0;text-wrap:balance}
+.sub{color:var(--muted);font-size:13px}
+.plashka{font-size:12.5px;background:var(--accent-soft);color:var(--ink);border-radius:999px;padding:5px 12px;border:1px solid var(--line)}
+nav.tabs{display:flex;gap:4px;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+nav.tabs button{background:none;border:0;padding:8px 14px;border-bottom:2px solid transparent;color:var(--muted);font-weight:500}
+nav.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.skt{font-family:var(--skt);font-style:italic;color:var(--muted);font-size:14px;letter-spacing:.01em}
+.deva{font-family:var(--skt);color:var(--muted)}
+.big{font-family:var(--display);font-weight:600;line-height:1}
+/* Сегодня */
+.now{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center}
+.now .swatch{width:10px;align-self:stretch;border-radius:6px}
+.now-grid{display:flex;flex-wrap:wrap;gap:14px 34px;align-items:flex-end}
+.kv{display:flex;flex-direction:column;gap:2px}
+.kv .k{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.kv .v{font-weight:500}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;border-radius:999px;padding:3px 10px;background:var(--warn-soft);color:var(--warn)}
+.badge.soft{background:var(--accent-soft);color:var(--accent)}
+/* шкала */
+.tl-head{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;margin-bottom:8px}
+.layers{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:transparent;border-radius:999px;padding:3px 10px;font-size:12.5px;color:var(--muted)}
+.chip[aria-pressed="true"]{background:var(--accent-soft);color:var(--ink);border-color:transparent}
+.tl-scroll{overflow-x:auto}
+svg.tl{display:block;width:100%;min-width:880px;height:auto;user-select:none}
+svg.tl text{font-family:var(--body);fill:var(--ink)}
+.slider-row{display:flex;gap:12px;align-items:center;margin-top:8px}
+input[type=range]{flex:1;accent-color:var(--accent)}
+.navbtn{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:4px 10px}
+/* основная зона */
+.main{display:grid;grid-template-columns:290px 1fr;gap:18px;align-items:start}
+@media (max-width:860px){.main{grid-template-columns:1fr}.now{grid-template-columns:1fr}.now .swatch{height:6px;width:auto}}
+.tree{max-height:720px;overflow:auto;padding:10px 8px}
+.tree details{margin-left:8px}
+.tree summary{list-style:none;cursor:pointer;padding:4px 6px;border-radius:7px;display:flex;gap:8px;align-items:center}
+.tree summary::-webkit-details-marker{display:none}
+.tree summary::before{content:"▸";color:var(--muted);font-size:11px;width:10px}
+.tree details[open]>summary::before{content:"▾"}
+.tree summary:hover,.tree .dayrow:hover{background:var(--accent-soft)}
+.tree .cur{background:var(--accent-soft);font-weight:600}
+.tree .dot{width:9px;height:9px;border-radius:50%;flex:none}
+.tree .dayrow{display:flex;gap:8px;align-items:center;margin-left:26px;padding:2px 6px;border-radius:6px;font-size:13px;border:0;background:none;width:calc(100% - 26px);text-align:left}
+.tree .dim{color:var(--muted);font-size:12px;margin-left:auto;font-variant-numeric:tabular-nums}
+.crumbs{display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:13px;margin-bottom:10px}
+.crumbs button{background:none;border:0;padding:2px 4px;color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.crumbs span.sep{color:var(--muted)}
+.detail h2{font-family:var(--display);font-size:30px;font-weight:600;margin:0;line-height:1.1;text-wrap:balance}
+.detail h3{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:18px 0 8px;font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:baseline}
+ul.items{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:5px}
+ul.items li{max-width:72ch}
+.src{font-size:11.5px;color:var(--muted);font-style:italic;white-space:nowrap}
+.src.add{color:var(--accent)}
+.src.none{color:var(--warn)}
+.tastes{display:flex;flex-wrap:wrap;gap:6px}
+.t-up,.t-down{border-radius:8px;padding:3px 9px;font-size:13px}
+.t-up{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
+.t-down{background:var(--warn-soft);color:var(--warn);text-decoration:line-through;text-decoration-thickness:1px}
+.doshas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+@media (max-width:520px){.doshas{grid-template-columns:1fr}}
+.dosha{border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.dosha b{display:block}
+.state{font-size:12px;font-weight:600;border-radius:6px;padding:1px 7px;display:inline-block;margin:2px 0}
+.st-пракопа{background:var(--warn-soft);color:var(--warn)}
+.st-санчая{background:var(--accent-soft);color:var(--accent)}
+.st-прашама{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
+.proc{display:flex;flex-direction:column;gap:6px}
+.p{border-left:3px solid var(--accent);padding:4px 10px;background:color-mix(in srgb,var(--accent) 6%,transparent);border-radius:0 8px 8px 0}
+.p.k-rakta{border-color:var(--warn)} .p.k-basti{border-color:var(--varsha)} .p.k-purva{border-color:var(--grishma)}
+.p.k-sandhi{border-color:var(--hemanta)} .p.k-option,.p.k-info{border-color:var(--line)} .p.k-rasayana{border-color:var(--vasanta)}
+.warn{border-left:3px solid var(--warn);padding:4px 10px;background:var(--warn-soft);border-radius:0 8px 8px 0;color:var(--ink)}
+details.sec{border-top:1px solid var(--line);padding:6px 0}
+details.sec>summary{cursor:pointer;font-weight:600;padding:4px 0}
+.weekgrid{display:flex;flex-direction:column;gap:4px}
+.wd{display:grid;grid-template-columns:120px 44px 1fr auto;gap:10px;align-items:center;padding:6px 8px;border:1px solid var(--line);border-radius:10px;background:none;text-align:left}
+.wd:hover{border-color:var(--accent)}
+@media (max-width:520px){.wd{grid-template-columns:96px 34px 1fr}.wd .dim{display:none}}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.pc{border:1px solid var(--line);border-radius:12px;padding:12px;background:none;text-align:left;display:flex;flex-direction:column;gap:4px}
+.pc:hover{border-color:var(--accent)}
+table.cmp{border-collapse:collapse;font-size:13.5px;width:100%;font-variant-numeric:tabular-nums}
+table.cmp th,table.cmp td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.tblwrap{overflow-x:auto}
+.gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.gl .g{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.search{width:100%;max-width:380px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
+.muted{color:var(--muted)}
+.num{font-variant-numeric:tabular-nums}
+.hidden{display:none!important}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--card)}
+.lang button{border:0;background:none;padding:4px 12px;font-size:12.5px;font-weight:600;color:var(--muted)}
+.lang button[aria-pressed="true"]{background:var(--accent);color:#fff}
+.topright{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1 data-i18n>Календарь сезонов аюрведы 2026–27</h1>
+      <div class="sub" data-i18n>Дублин · лунный счёт сезонов по таблице ритучарьи · @mary_yah__</div>
+    </div>
+    <div class="topright">
+      <div class="lang" role="group" aria-label="Language / Язык"><button id="lang-ru" aria-pressed="true" lang="ru">RU</button><button id="lang-en" aria-pressed="false" lang="en">EN</button></div>
+      <div class="plashka" id="plashka" data-i18n>Учебный конспект и личная практика, не медицинская рекомендация.</div>
+    </div>
+  </header>
+
+  <section class="card now" id="now" aria-live="polite"></section>
+
+  <nav class="tabs" role="tablist">
+    <button role="tab" id="tab-cal" aria-selected="true" data-tab="cal" data-i18n>Календарь</button>
+    <button role="tab" id="tab-seasons" aria-selected="false" data-tab="seasons" data-i18n>Шесть сезонов</button>
+    <button role="tab" id="tab-gloss" aria-selected="false" data-tab="gloss" data-i18n>Словарь</button>
+    <button role="tab" id="tab-about" aria-selected="false" data-tab="about" data-i18n>Расчёты и сравнение</button>
+  </nav>
+
+  <div id="pane-cal">
+    <section class="card">
+      <div class="tl-head">
+        <div><b data-i18n>Шкала года</b> <span class="sub" data-i18n>клик по шкале или ползунок — выбрать день</span></div>
+        <div class="layers" id="layers"></div>
+      </div>
+      <div class="tl-scroll"><svg class="tl" id="tl" role="img" data-i18n-aria aria-label="Шкала года: сезоны, стыки, лунные месяцы, Луна, Солнце"></svg></div>
+      <div class="slider-row">
+        <button class="navbtn" id="prev" data-i18n-aria aria-label="Предыдущий день">‹</button>
+        <input type="range" id="slider" min="0" max="1" value="0" data-i18n-aria aria-label="Выбор дня">
+        <button class="navbtn" id="next" data-i18n-aria aria-label="Следующий день">›</button>
+        <button class="navbtn" id="today" data-i18n>Сегодня</button>
+      </div>
+    </section>
+    <div class="main" style="margin-top:18px">
+      <aside class="card tree" id="tree" data-i18n-aria aria-label="Год, сезоны, фазы, недели, дни"></aside>
+      <section class="card detail" id="detail"></section>
+    </div>
+  </div>
+  <div id="pane-seasons" class="hidden"></div>
+  <div id="pane-gloss" class="hidden"></div>
+  <div id="pane-about" class="hidden"></div>
+</div>
+
+<script>window.__DATA__ = null;</script>
+<script>
+(function(){
+"use strict";
+const $ = s => document.querySelector(s);
+const el = (tag, attrs = {}, html = "") => { const e = document.createElement(tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (html) e.innerHTML = html; return e; };
+const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+// ── язык: RU по умолчанию, EN по переключателю (?lang=en тоже работает)
+let LANG = "ru";
+try { const q = new URLSearchParams(location.search).get("lang"); if (q === "en" || q === "ru") LANG = q; else { const sv = localStorage.getItem("ayur-lang"); if (sv === "en" || sv === "ru") LANG = sv; } } catch(e) {}
+const UI_EN = {" (адхика)":" (adhika)",". Обновите страницу.":". Please reload the page.",": Солнце входит в ":": the Sun enters ",": что питает и ослабляет":": what it nourishes and weakens","Айана":"Ayana","В мае–июне 2026 был вставной месяц (адхика Джйештха), поэтому лунные месяцы в этом году «поздние»: Хеманта начинается 9 декабря 2026, а не 9 ноября.":"In May–June 2026 there was an intercalary month (adhika Jyeshtha), so the lunar months run “late” this year: Hemanta starts on 9 December 2026, not 9 November.","В скобках — на сколько дней лунный сезон позже солнечного.":"In brackets: how many days the lunar season starts later than the solar one.","Важно про 2026–27":"Important for 2026–27","Вата":"Vata","Питта":"Pitta","Капха":"Kapha","Весь период":"Whole period","Весь период: ":"Whole period: ","Вкусы: усиливать / убирать":"Tastes: increase / reduce","Время":"Time","Вход в сезон: ":"Entering the season: ","Выбор дня":"Choose a day","Выбрано":"Selected","Год, сезоны, фазы, недели, дни":"Year, seasons, phases, weeks, days","Группы накшатр (угра, тикшна) — дополнение из классической мухурты, в материалах их нет.":"Nakshatra groups (ugra, tikshna) are an addition from classical muhurta; they are not in the course materials.","Дакшинаяна · Висарга":"Dakshinayana · Visarga","Данные лежат отдельным файлом data.json рядом со страницей.":"The data lives in a separate data.json file next to the page (English: en.json).","Дата":"Date","Даты":"Dates","До смены сезона":"Until the season changes","Доши":"Doshas","Дублин · лунный счёт сезонов по таблице ритучарьи · @mary_yah__":"Dublin · lunar count of seasons from the ritucharya table · @mary_yah__","Заметки":"Notes","Источники":"Sources","Как питаться":"How to eat","Как посчитано":"How it’s calculated","Календарь":"Calendar","Календарь сезонов аюрведы 2026–27":"Ayurveda Seasons Calendar 2026–27","Ключевые дни процедур":"Key procedure days","ЛД":"LD","ЛД до":"LD until","Луна":"Moon","Лунные месяцы":"Lunar months","Лунный (основной)":"Lunar (main)","Лунный день":"Lunar day","Лунный месяц":"Lunar month","Место:":"Location:","Месяц":"Month","Месяцы":"Months","Не удалось загрузить данные: ":"Couldn’t load the data: ","Недели":"Weeks","Неделя":"Week","Новолуние":"New moon","Полнолуние":"Full moon","Ослабляет:":"Weakens:","Питает:":"Nourishes:","Очищение":"Cleansing","Поиск по словарю":"Search the glossary","Половина года":"Half of the year","Предыдущий день":"Previous day","Следующий день":"Next day","Препараты":"Preparations","Процедуры дня":"Today’s procedures","Пурвакарма по образцу 2021: 6-й день (последнее пропаривание) — первый день с Пурнимой на восходе, виречана — на следующий день. В лекции о весне вариант: начинать гхи с полнолуния.":"Purvakarma follows the 2021 template: day 6 (the last steaming) is the first day with Purnima at sunrise, virechana the next day. The spring lecture gives a variant: start the ghee at the full moon.","Расаяны":"Rasayanas","Расчёты и сравнение":"Calculations & comparison","Риту сандхи":"Ritu sandhi","Риту сандхи · стык сезонов":"Ritu sandhi · junction of seasons","Сегодня":"Today","Сезон":"Season","Сезоны":"Seasons","Сезоны (лунный счёт)":"Seasons (lunar count)","Сейчас":"Now","Сидерический солнечный":"Sidereal solar","Сидерический солнечный (Vedic Ritu)":"Sidereal solar (Vedic Ritu)","Словарь":"Glossary","Событие":"Event","События дня":"Events of the day","Солнечн.":"Solar","Солнечные сезоны (сравнение)":"Solar seasons (comparison)","Солнце":"Sun","Солнце в ":"Sun in ","Солнце входит в ":"The Sun enters ","Солнце: санкранти, солнцестояния, равноденствия (Дублин)":"Sun: sankrantis, solstices, equinoxes (Dublin)","Солнцестояния":"Solstices","Специи":"Spices","Сравнение начала сезонов":"Comparing season start dates","Стыки":"Junctions","Тропический (Drik Ritu)":"Tropical (Drik Ritu)","Уттараяна · Адана":"Uttarayana · Adana","Учебный конспект и личная практика, не медицинская рекомендация.":"Study notes and personal practice, not medical advice.","Фаза":"Phase","Фаза сезона":"Season phase","Фазы":"Phases","Физиотерапия и образ жизни":"Physiotherapy & lifestyle","Характер сезона":"Character of the season","Что нельзя":"What to avoid","Что нельзя сегодня":"What to avoid today","Шесть сезонов":"Six seasons","Шкала года":"Year timeline","Шкала года: сезоны, стыки, лунные месяцы, Луна, Солнце":"Year timeline: seasons, junctions, lunar months, Moon, Sun","без процедур":"no procedures","в":"in","восход":"sunrise","время Europe/Dublin. Айанамша":"time zone Europe/Dublin. Ayanamsa","дн.":"d","дн. с процедурами":"days with procedures","закат":"sunset","как в таблице: ":"as in the table: ","клик по шкале или ползунок — выбрать день":"click the timeline or use the slider to pick a day","накшатра":"nakshatra","например: санчая, гуггул, вирья":"e.g. sanchaya, guggulu, virya","образец 2021, PDF «Солнечный год»":"2021 template, PDF “Solar Year”","равноденств.":"equinox","растущая":"waxing","с":"from","солнцест.":"solstice","стык":"junction","титхи длится весь день":"the tithi lasts all day","убывающая":"waning","фаза":"phase"};
+const T = s => LANG === "en" ? (UI_EN[s] != null ? UI_EN[s] : s) : s;
+let EN = null, RU_OF = {}; // словарь данных RU→EN и обратный
+const ruOf = s => (s != null && RU_OF[s]) || s;
+const L = {
+  ru: { MON:["янв","фев","мар","апр","мая","июн","июл","авг","сен","окт","ноя","дек"],
+    WD:["","пн","вт","ср","чт","пт","сб","вс"], WDF:["","понедельник","вторник","среда","четверг","пятница","суббота","воскресенье"],
+    RASHI:{Mesha:"Овен",Vrishabha:"Телец",Mithuna:"Близнецы",Karka:"Рак",Simha:"Лев",Kanya:"Дева",Tula:"Весы",Vrishchika:"Скорпион",Dhanu:"Стрелец",Makara:"Козерог",Kumbha:"Водолей",Meena:"Рыбы"},
+    PHASE:{1:"Разгон",2:"Пик",3:"Уход"},
+    KIND:{sandhi:"стык",purva:"пурвакарма",basti:"басти",rakta:"ракта мокшана",probio:"пробиотик",rasayana:"расаяна",guggul:"препараты",option:"по желанию",info:"заметка"} },
+  en: { MON:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],
+    WD:["","Mon","Tue","Wed","Thu","Fri","Sat","Sun"], WDF:["","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
+    RASHI:{Mesha:"Aries",Vrishabha:"Taurus",Mithuna:"Gemini",Karka:"Cancer",Simha:"Leo",Kanya:"Virgo",Tula:"Libra",Vrishchika:"Scorpio",Dhanu:"Sagittarius",Makara:"Capricorn",Kumbha:"Aquarius",Meena:"Pisces"},
+    PHASE:{1:"Ramp-up",2:"Peak",3:"Wind-down"},
+    KIND:{sandhi:"junction",purva:"purvakarma",basti:"basti",rakta:"rakta mokshana",probio:"probiotic",rasayana:"rasayana",guggul:"preparations",option:"optional",info:"note"} } };
+let MON, WD, WDF, RASHI_RU, PHASE, KIND;
+function setDicts(){ const o = L[LANG]; MON = o.MON; WD = o.WD; WDF = o.WDF; RASHI_RU = o.RASHI; PHASE = o.PHASE; KIND = o.KIND;
+  document.documentElement.lang = LANG; document.title = T("Календарь сезонов аюрведы 2026–27");
+  document.querySelectorAll("[data-i18n]").forEach(e => { if (e.dataset.ru == null) e.dataset.ru = e.innerHTML; e.innerHTML = LANG === "en" ? (UI_EN[e.dataset.ru] != null ? UI_EN[e.dataset.ru] : e.dataset.ru) : e.dataset.ru; });
+  document.querySelectorAll("[data-i18n-aria]").forEach(e => { if (e.dataset.ruAria == null) e.dataset.ruAria = e.getAttribute("aria-label"); e.setAttribute("aria-label", T(e.dataset.ruAria)); });
+  document.getElementById("lang-ru").setAttribute("aria-pressed", String(LANG === "ru")); document.getElementById("lang-en").setAttribute("aria-pressed", String(LANG === "en")); }
+function deepTr(o){ if (typeof o === "string") return EN[o] != null ? EN[o] : o; if (Array.isArray(o)) return o.map(deepTr);
+  if (o && typeof o === "object"){ const n = {}; for (const k in o) n[k] = deepTr(o[k]); return n; } return o; }
+const STATE = { cur: null, level: "day", tab: "cal" };
+function fmt(iso, withYear){ const [y,m,d] = iso.split("-").map(Number); return d + " " + MON[m-1] + (withYear ? " " + y : ""); }
+function srcTag(s){ if(!s) return ""; const o = ruOf(s); const c = o.startsWith("нет") ? "none" : (o.startsWith("дополн") ? "add" : ""); return ` <span class="src ${c}">· ${esc(s)}</span>`; }
+function items(arr){ return `<ul class="items">${arr.map(x => `<li>${esc(x.t)}${srcTag(x.s)}</li>`).join("")}</ul>`; }
+function moonSVG(d, size){ // d: illum, paksha
+  size = size || 28; const r = size/2 - 1, c = size/2; const k = d.illum; // 0..1
+  const waxing = d.paksha === "shukla"; const rx = Math.abs(1 - 2*k) * r;
+  const lit = "var(--accent)", dark = "color-mix(in srgb, var(--muted) 30%, transparent)";
+  // освещённая часть: половина диска + эллипс
+  const sweepHalf = waxing ? 1 : 0;
+  const ell = (k < 0.5) ? (waxing ? 0 : 1) : (waxing ? 1 : 0);
+  const path = `M ${c} ${c-r} A ${r} ${r} 0 0 ${sweepHalf} ${c} ${c+r} A ${rx} ${r} 0 0 ${ell} ${c} ${c-r} Z`;
+  return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" aria-hidden="true"><circle cx="${c}" cy="${c}" r="${r}" fill="${dark}"/><path d="${path}" fill="${lit}"/><circle cx="${c}" cy="${c}" r="${r}" fill="none" stroke="var(--line)"/></svg>`;
+}
+
+function start(D){
+  const days = D.days, S = D.seasons, MO = D.months, SG = D.signs;
+  const idx = {}; days.forEach((d,i) => idx[d.date] = i);
+  const N = days.length;
+  const seasonColor = s => `var(--${s})`;
+  const periods = D.periods.map(p => ({...p, s: p.start < days[0].date ? days[0].date : p.start, e: p.end > days[N-1].date ? days[N-1].date : p.end}));
+  // недели внутри фаз
+  function phaseOf(d){ return d.phase; }
+  // сегодня (Дублин)
+  const todayISO = new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Dublin",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+  let cur = STATE.cur != null ? STATE.cur : (idx[todayISO] != null ? idx[todayISO] : (todayISO < days[0].date ? 0 : N-1));
+  const todayIdx = idx[todayISO];
+  let level = STATE.level || "day";
+  let layers = {ayana:true, seasons:true, sandhi:true, months:true, moon:true, sun:true, solst:true, cmp:false};
+  try { const L = JSON.parse(localStorage.getItem("ayur-layers")||"null"); if (L) layers = Object.assign(layers, L); } catch(e) {}
+
+  function periodOfIdx(i){ const d = days[i]; return periods.find(p => d.date >= p.start && d.date < p.end); }
+  function phaseRange(p, n){ return p.phases[n-1]; }
+  function daysIn(a, b){ const out=[]; for(let i=0;i<N;i++){ const d=days[i].date; if(d>=a && d<b) out.push(i);} return out; }
+  function weeksOf(list){ const w=[]; let curW=null; list.forEach(i => { const d = days[i]; if(!curW || d.wd===1){ curW=[]; w.push(curW);} curW.push(i); }); return w; }
+
+  // ── «Сейчас»
+  function renderNow(){
+    const i = todayIdx != null ? todayIdx : cur; const d = days[i]; const s = S[d.season];
+    const p = periodOfIdx(i); const left = Math.round((new Date(p.end) - new Date(d.date))/864e5);
+    const nxt = D.season_order[(D.season_order.indexOf(d.season)+1)%6];
+    const sg = SG[d.sun_rashi];
+    $("#now").innerHTML = `<div class="swatch" style="background:${seasonColor(d.season)}"></div>
+      <div class="now-grid">
+        <div class="kv"><span class="k">${todayIdx!=null?T("Сейчас"):T("Выбрано")} · ${fmt(d.date,true)}</span>
+          <span class="big" style="font-size:44px">${esc(s.name)}</span>
+          <span class="skt">${esc(s.ru)} · <span class="deva">${s.deva}</span></span></div>
+        <div class="kv"><span class="k">${T("Фаза сезона")}</span><span class="v">${d.phase} · ${PHASE[d.phase]}</span></div>
+        <div class="kv"><span class="k">${T("Лунный месяц")}</span><span class="v">${esc(MO[d.month].ru)}${d.adhika?T(" (адхика)"):""} <span class="deva">${MO[d.month].deva}</span></span></div>
+        <div class="kv"><span class="k">${T("Лунный день")}</span><span class="v" style="display:flex;gap:8px;align-items:center">${moonSVG(d,26)} ${esc(d.tithi_display)} · ${esc(d.tithi_name)}</span></div>
+        <div class="kv"><span class="k">${T("Солнце")}</span><span class="v">${esc(sg.ru)} <span class="skt">${esc(sg.skt)}</span></span></div>
+        <div class="kv"><span class="k">${T("До смены сезона")}</span><span class="v num">${left} ${T("дн.")} → ${esc(S[nxt].name)} (${fmt(p.end)})</span></div>
+        ${d.sandhi ? `<span class="badge">${T("Риту сандхи · стык сезонов")}</span>` : ""}
+      </div>`;
+  }
+
+  // ── шкала
+  const LAYERS = [["ayana","Айана"],["seasons","Сезоны"],["sandhi","Стыки"],["months","Лунные месяцы"],["moon","Луна"],["sun","Солнце"],["solst","Солнцестояния"],["cmp","Солнечные сезоны (сравнение)"]];
+  function renderLayers(){
+    const box = $("#layers"); box.innerHTML = "";
+    LAYERS.forEach(([k,label]) => { const b = el("button",{class:"chip","aria-pressed":String(!!layers[k]),id:"layer-"+k}, T(label));
+      b.onclick = () => { layers[k] = !layers[k]; try{localStorage.setItem("ayur-layers",JSON.stringify(layers));}catch(e){} renderLayers(); renderTL(); }; box.appendChild(b); });
+  }
+  const W = 1200, PADL = 96, PADR = 10;
+  const x = i => PADL + (i/(N)) * (W - PADL - PADR);
+  const xd = iso => { if (idx[iso] != null) return x(idx[iso]); return iso < days[0].date ? x(0) : x(N); };
+  function renderTL(){
+    const rows = []; let y = 6;
+    const R = (h, key, label) => { if (!layers[key]) return null; const r = {y, h, label}; rows.push(r); y += h + 6; return r; };
+    const rA = R(16,"ayana","Айана"), rS = R(34,"seasons","Сезон"), rM = R(20,"months","Месяц"), rL = R(26,"moon","Луна"), rSun = R(20,"sun","Солнце"), rC = layers.cmp ? R(30,"cmp","Солнечн.") : null;
+    const H = y + 20; let g = "";
+    rows.forEach(r => g += `<text x="6" y="${r.y + r.h/2 + 4}" font-size="11" fill="var(--muted)" style="fill:var(--muted)">${T(r.label)}</text>`);
+    if (rA){ let a = 0; while (a < N){ let b = a; while (b < N && days[b].ayana === days[a].ayana) b++;
+      const u = days[a].ayana === "uttarayana"; g += `<rect x="${x(a)}" y="${rA.y}" width="${x(b)-x(a)}" height="${rA.h}" fill="var(--${u?"uttara":"dakshina"})" rx="3"/>`;
+      if (x(b)-x(a) > 90) g += `<text x="${x(a)+6}" y="${rA.y+12}" font-size="10.5">${u?T("Уттараяна · Адана"):T("Дакшинаяна · Висарга")}</text>`; a = b; } }
+    if (rS){ periods.forEach(p => { const x0 = xd(p.s), x1 = xd(p.e); if (x1 <= x0) return;
+        g += `<rect x="${x0}" y="${rS.y}" width="${x1-x0}" height="${rS.h}" fill="${seasonColor(p.season)}" opacity="0.88" rx="4"/>`;
+        p.phases.slice(1).forEach(ph => { if (ph.start > p.s && ph.start < p.e) g += `<line x1="${xd(ph.start)}" x2="${xd(ph.start)}" y1="${rS.y+22}" y2="${rS.y+rS.h}" stroke="var(--paper)" stroke-width="1.5" opacity=".8"/>`; });
+        if (x1-x0 > 50) g += `<text x="${x0+6}" y="${rS.y+15}" font-size="13" font-weight="600" style="fill:#fff">${S[p.season].name}</text><text x="${x0+6}" y="${rS.y+28}" font-size="10" style="fill:#fff;opacity:.9">${S[p.season].ru}</text>`; });
+      if (layers.sandhi){ let a=0; while(a<N){ if(!days[a].sandhi){a++;continue;} let b=a; while(b<N&&days[b].sandhi)b++;
+        g += `<rect x="${x(a)}" y="${rS.y-2}" width="${x(b)-x(a)}" height="${rS.h+4}" fill="url(#hatch)" stroke="var(--ink)" stroke-width=".8" stroke-dasharray="2 2" rx="3"/>`; a=b; } } }
+    if (rM){ let a = 0, k = 0; while (a < N){ let b = a; while (b < N && days[b].month === days[a].month) b++;
+      g += `<rect x="${x(a)}" y="${rM.y}" width="${x(b)-x(a)-1}" height="${rM.h}" fill="var(--${k%2?"line":"accent-soft"})" rx="3"/>`;
+      if (x(b)-x(a) > 44) g += `<text x="${x(a)+4}" y="${rM.y+14}" font-size="10.5">${MO[days[a].month].ru}</text>`; a = b; k++; } }
+    if (rL){ let pts = ""; for (let i=0;i<N;i++) pts += `${x(i)+.5},${rL.y + rL.h - days[i].illum*(rL.h-4)} `;
+      g += `<polyline points="${pts}" fill="none" stroke="var(--muted)" stroke-width="1"/>`;
+      D.events.forEach(e => { if (idx[e.date]==null) return; if (e.kind==="new_moon") g += `<circle cx="${xd(e.date)}" cy="${rL.y+rL.h-2}" r="4" fill="var(--ink)"><title>${T("Новолуние")} ${fmt(e.date)} ${e.time}</title></circle>`;
+        if (e.kind==="full_moon") g += `<circle cx="${xd(e.date)}" cy="${rL.y+3}" r="4" fill="var(--card)" stroke="var(--accent)" stroke-width="1.5"><title>${T("Полнолуние")} ${fmt(e.date)} ${e.time}</title></circle>`; }); }
+    if (rSun){ let a = 0, k=0; while (a < N){ let b = a; while (b < N && days[b].sun_rashi === days[a].sun_rashi) b++;
+      g += `<rect x="${x(a)}" y="${rSun.y}" width="${x(b)-x(a)-1}" height="${rSun.h}" fill="none" stroke="var(--line)" rx="3"/>`;
+      if (x(b)-x(a) > 44) g += `<text x="${x(a)+4}" y="${rSun.y+14}" font-size="10.5">☉ ${RASHI_RU[days[a].sun_rashi]}</text>`; a = b; k++; } }
+    if (rC){ const bands = (kind, yy, lab) => { const ev = D.events.filter(e => e.kind===kind); for (let j=0;j<ev.length;j++){ const a=ev[j], b=ev[j+1]; const x0 = xd(a.date), x1 = b ? xd(b.date) : x(N); if (x1<=x(0)) continue;
+        g += `<rect x="${Math.max(x0,x(0))}" y="${yy}" width="${Math.max(0,x1-Math.max(x0,x(0)))-1}" height="12" fill="${seasonColor(a.ritu)}" opacity=".45" rx="2"><title>${lab}: ${S[a.ritu].name} ${T("с")} ${fmt(a.date,true)}</title></rect>`; } };
+      bands("sid_ritu", rC.y, T("Сидерический солнечный")); bands("trop_ritu", rC.y+15, T("Тропический (Drik Ritu)")); }
+    if (layers.solst) D.events.forEach(e => { if (!/solstice|equinox/.test(e.kind) || idx[e.date]==null) return; const xx = xd(e.date);
+      g += `<line x1="${xx}" x2="${xx}" y1="2" y2="${H-18}" stroke="var(--accent)" stroke-dasharray="3 3"/><text x="${xx+3}" y="${H-20}" font-size="10" style="fill:var(--accent)">${e.kind.includes("solstice")?T("солнцест."):T("равноденств.")}</text>`; });
+    // григорианские месяцы
+    for (let i=0;i<N;i++){ const d = days[i].date; if (d.endsWith("-01")){ const m = +d.slice(5,7); g += `<line x1="${x(i)}" x2="${x(i)}" y1="${H-14}" y2="${H-8}" stroke="var(--muted)"/><text x="${x(i)+2}" y="${H-1}" font-size="10" style="fill:var(--muted)">${MON[m-1]}${m===1?" "+d.slice(0,4):""}</text>`; } }
+    if (todayIdx != null) g += `<line x1="${x(todayIdx)+1}" x2="${x(todayIdx)+1}" y1="0" y2="${H-14}" stroke="var(--ok)" stroke-width="2"/>`;
+    g += `<rect x="${x(cur)-1}" y="0" width="${Math.max(3, x(cur+1)-x(cur)+2)}" height="${H-14}" fill="var(--ink)" opacity=".75"/>`;
+    const svg = $("#tl"); svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    svg.innerHTML = `<defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="var(--ink)" stroke-width="1.4" opacity=".35"/></pattern></defs>` + g;
+  }
+  $("#tl").onclick = ev => { const svg = $("#tl"); const pt = svg.createSVGPoint(); pt.x = ev.clientX; pt.y = ev.clientY;
+    const p = pt.matrixTransform(svg.getScreenCTM().inverse()); const i = Math.floor((p.x - PADL) / (W-PADL-PADR) * N); if (i>=0 && i<N) select(i, "day"); };
+
+  // ── дерево навигации
+  function renderTree(){
+    const t = $("#tree"); const cp = periodOfIdx(cur);
+    let h = `<div class="crumbs" style="margin:0 0 6px"><button id="tree-year">${T("Весь период")}</button></div>`;
+    periods.forEach((p, pi) => { if (p.e <= days[0].date) return; const open = p === cp;
+      h += `<details ${open?"open":""}><summary data-p="${pi}" class="${open&&level==="season"?"cur":""}"><span class="dot" style="background:${seasonColor(p.season)}"></span>${S[p.season].name} <span class="dim">${fmt(p.s)}–${fmt(p.end)}</span></summary>`;
+      p.phases.forEach(ph => { const list = daysIn(ph.start, ph.end).filter(i => days[i].date >= days[0].date); if (!list.length) return;
+        const curPh = open && days[cur].phase === ph.n;
+        h += `<details ${curPh?"open":""}><summary data-p="${pi}" data-ph="${ph.n}" class="${curPh&&level==="phase"?"cur":""}">${T("Фаза")} ${ph.n} · ${PHASE[ph.n]} <span class="dim">${fmt(ph.start)}</span></summary>`;
+        weeksOf(list).forEach((wk, wi) => { const curWk = curPh && wk.includes(cur);
+          h += `<details ${curWk?"open":""}><summary data-w="${wk[0]}" class="${curWk&&level==="week"?"cur":""}">${T("Неделя")} ${fmt(days[wk[0]].date)}–${fmt(days[wk[wk.length-1]].date)}</summary>`;
+          wk.forEach(i => { const d = days[i]; h += `<button class="dayrow ${i===cur&&level==="day"?"cur":""}" data-d="${i}">${WD[d.wd]} ${fmt(d.date)} <span class="dim">${d.tithi_display} ${T("ЛД")}${d.sandhi?" · "+T("стык"):""}${d.proc.some(p=>p.k!=="sandhi"&&p.k!=="info")?" ●":""}</span></button>`; });
+          h += `</details>`; });
+        h += `</details>`; });
+      h += `</details>`; });
+    t.innerHTML = h;
+    $("#tree-year").onclick = () => select(cur, "year");
+    t.querySelectorAll("summary[data-p]").forEach(s => s.addEventListener("click", () => { const p = periods[+s.dataset.p];
+      if (s.dataset.ph){ const ph = p.phases[+s.dataset.ph-1]; const st = idx[ph.start] != null ? idx[ph.start] : 0; setTimeout(()=>select(st,"phase"),0); }
+      else { const st = idx[p.s] != null ? idx[p.s] : 0; setTimeout(()=>select(st,"season"),0); } }));
+    t.querySelectorAll("summary[data-w]").forEach(s => s.addEventListener("click", () => setTimeout(()=>select(+s.dataset.w,"week"),0)));
+    t.querySelectorAll("button[data-d]").forEach(b => b.onclick = () => select(+b.dataset.d, "day"));
+    const c = t.querySelector(".cur"); if (c) c.scrollIntoView({block:"nearest"});
+  }
+
+  // ── детальная панель
+  function crumbs(){
+    const d = days[cur], p = periodOfIdx(cur);
+    const parts = [["year",T("Весь период")],["season",S[p.season].name],["phase",T("Фаза")+" "+d.phase],["week",T("Неделя")],["day",fmt(d.date)]];
+    const order = ["year","season","phase","week","day"]; const li = order.indexOf(level);
+    return `<div class="crumbs">${parts.slice(0, li+1).map(([k,l],j) => j<li ? `<button data-lv="${k}">${esc(l)}</button><span class="sep">›</span>` : `<b>${esc(l)}</b>`).join("")}</div>`;
+  }
+  function seasonBlocks(s, compact){
+    const dz = ["vata","pitta","kapha"].map(k => { const o = s.doshas[k]; return `<div class="dosha"><b>${T({vata:"Вата",pitta:"Питта",kapha:"Капха"}[k])}</b><span class="state st-${esc(ruOf(o.state))}">${esc(o.state)}</span><div class="muted" style="font-size:13px">${esc(o.note)}</div></div>`; }).join("");
+    const tastes = `<div class="tastes">${s.tastes.up.map(t=>`<span class="t-up">+ ${esc(t.t)}</span>`).join("")}${s.tastes.down.map(t=>`<span class="t-down">${esc(t.t)}</span>`).join("")}</div><div class="src" style="white-space:normal;margin-top:6px">${esc(s.tastes.src)}</div>`;
+    const sec = (title, arr, open) => arr && arr.length ? `<details class="sec" ${open?"open":""}><summary>${title}</summary>${items(arr)}</details>` : "";
+    return `<h3>${T("Доши")}</h3><div class="doshas">${dz}</div>
+      <h3>${T("Вкусы: усиливать / убирать")}</h3>${tastes}
+      <h3>${T("Специи")}</h3>${items(s.spices)}
+      ${sec(T("Как питаться"), s.eat, !compact)}${sec(T("Что нельзя"), s.avoid, !compact)}
+      ${sec(T("Вход в сезон: ") + s.transition.when, s.transition.items, false)}
+      ${sec(T("Очищение"), s.cleansing, false)}${sec(T("Препараты"), s.preparations, false)}${sec(T("Расаяны"), s.rasayana, false)}
+      ${sec(T("Физиотерапия и образ жизни"), s.physio, false)}${sec(T("Характер сезона"), s.character, false)}${sec(T("Заметки"), s.notes, false)}`;
+  }
+  function dayCard(i){
+    const d = days[i], s = S[d.season], sg = SG[d.sun_rashi], ay = D.ayana[d.ayana];
+    const ev = d.ev.map(e => { let n = D.meta.ev_names[e.kind] || e.kind;
+      if (e.kind==="sankranti") n += T(": Солнце входит в ") + RASHI_RU[e.rashi]; if (e.kind==="trop_ritu"||e.kind==="sid_ritu") n += ": " + S[e.ritu].name;
+      if (e.kind==="ayana_quarter") n = LANG==="en" ? `End of quarter ${e.quarter} of ${e.ayana==="uttarayana"?"Uttarayana":"Dakshinayana"}` : `Конец ${e.quarter}-й четверти ${e.ayana==="uttarayana"?"Уттараяны":"Дакшинаяны"}`;
+      return `<li>${esc(n)} <span class="muted num">${e.time}</span></li>`; }).join("");
+    const procs = d.proc.map(p => `<div class="p k-${p.k}"><span class="src" style="font-style:normal;font-weight:600">${KIND[p.k]||p.k}</span> ${esc(p.t)}${srcTag(p.s)}</div>`).join("");
+    const warns = d.warn.map(w => `<div class="warn">${esc(w)}</div>`).join("");
+    const tr = d.sandhi ? S[d.sandhi_to].transition : null;
+    const ends = d.tithi_ends.length ? d.tithi_ends.map(e => `${e.tithi} ${T("ЛД до")} ${e.ends}`).join(", ") : T("титхи длится весь день");
+    return `<div class="row" style="align-items:center;gap:14px">${moonSVG(d,44)}<div><h2>${WDF[d.wd]}, ${fmt(d.date,true)}</h2>
+        <div class="skt">${esc(s.name)} · ${esc(s.ru)} · ${T("фаза")} ${d.phase} (${PHASE[d.phase]}) · ${esc(MO[d.month].ru)} <span class="deva">${MO[d.month].deva}</span></div></div>
+        ${d.sandhi?`<span class="badge">${T("Риту сандхи")} → ${esc(S[d.sandhi_to].name)}</span>`:""}</div>
+      <div class="row" style="margin-top:12px">
+        <div class="kv"><span class="k">${T("Лунный день")}</span><span class="v">${esc(d.tithi_display)} · ${esc(d.tithi_name)}</span><span class="muted" style="font-size:12.5px">${esc(ends)}</span></div>
+        <div class="kv"><span class="k">${T("Луна")}</span><span class="v">${Math.round(d.illum*100)}% · ${d.paksha==="shukla"?T("растущая"):T("убывающая")}</span><span class="muted" style="font-size:12.5px">${T("в")} ${RASHI_RU[d.moon_rashi]} · ${T("накшатра")} ${esc(d.nakshatra)}</span></div>
+        <div class="kv"><span class="k">${T("Солнце")}</span><span class="v">${esc(sg.ru)} <span class="skt">${esc(sg.skt)}</span></span><span class="muted" style="font-size:12.5px">${T("восход")} ${d.sunrise} · ${T("закат")} ${d.sunset}</span></div>
+        <div class="kv"><span class="k">${T("Половина года")}</span><span class="v">${esc(ay.ru)}</span><span class="muted" style="font-size:12.5px">${esc(ay.kala)}</span></div>
+      </div>
+      ${ev ? `<h3>${T("События дня")}</h3><ul class="items">${ev}</ul>` : ""}
+      <h3>${T("Солнце в ")}${esc(sg.ru)}${T(": что питает и ослабляет")}</h3>
+      <div><b>${T("Питает:")}</b> ${esc(sg.nourish)}.<br><b>${T("Ослабляет:")}</b> ${esc(sg.weaken)}.<span class="src"> · ${T("образец 2021, PDF «Солнечный год»")}</span></div>
+      ${procs ? `<h3>${T("Процедуры дня")}</h3><div class="proc">${procs}</div>` : ""}
+      ${warns ? `<h3>${T("Что нельзя сегодня")}</h3><div class="proc">${warns}</div>` : ""}
+      ${tr ? `<h3>${esc(tr.title)}</h3>${items(tr.items)}` : ""}
+      <h3>${T("Фаза сезона")}</h3><div>${esc(s.phase_notes[d.phase])}</div>
+      ${seasonBlocks(s, true)}`;
+  }
+  function seasonView(p){
+    const s = S[p.season];
+    const keyDays = daysIn(p.start, p.end).filter(i => days[i].proc.some(x => ["purva","basti","rakta","rasayana","guggul","probio"].includes(x.k)));
+    const kd = keyDays.map(i => `<li><button class="navbtn" data-d="${i}" style="padding:1px 8px">${fmt(days[i].date)}</button> ${days[i].proc.filter(x=>x.k!=="sandhi"&&x.k!=="info").map(x=>esc(x.t)).join("; ")}</li>`).join("");
+    return `<div class="row" style="align-items:center"><span class="dot" style="width:14px;height:14px;border-radius:50%;background:${seasonColor(p.season)}"></span><h2>${esc(s.name)} · ${esc(s.ru)}</h2><span class="deva" style="font-size:22px">${s.deva}</span></div>
+      <p style="max-width:70ch">${esc(s.summary)}</p>
+      <div class="row"><div class="kv"><span class="k">${T("Даты")}</span><span class="v num">${fmt(p.start,true)} ${p.start_time} — ${fmt(p.end,true)} ${p.end_time}</span></div>
+      <div class="kv"><span class="k">${T("Месяцы")}</span><span class="v">${p.months.map(m=>MO[m.name].ru+(m.adhika?T(" (адхика)"):"")).join(" + ")}</span></div>
+      <div class="kv"><span class="k">${T("Фазы")}</span><span class="v num">${p.phases.map(ph=>`${ph.n}: ${T("с")} ${fmt(ph.start)}`).join(" · ")}</span></div></div>
+      ${kd ? `<h3>${T("Ключевые дни процедур")}</h3><ul class="items">${kd}</ul>` : ""}
+      ${seasonBlocks(s, false)}`;
+  }
+  function phaseView(p, n){
+    const ph = p.phases[n-1], list = daysIn(ph.start, ph.end);
+    return `<h2>${esc(S[p.season].name)}: ${T("фаза")} ${n} · ${PHASE[n]}</h2><p class="muted">${fmt(ph.start,true)} — ${fmt(ph.end,true)}</p><p>${esc(S[p.season].phase_notes[n])}</p>
+      <h3>${T("Недели")}</h3><div class="cards">${weeksOf(list).map(w => `<button class="pc" data-w="${w[0]}"><b>${fmt(days[w[0]].date)} – ${fmt(days[w[w.length-1]].date)}</b><span class="muted">${w.filter(i=>days[i].proc.some(x=>x.k!=="info")).length} ${T("дн. с процедурами")} · ${w.filter(i=>days[i].sandhi).length?T("стык"):""}</span></button>`).join("")}</div>`;
+  }
+  function weekView(i){
+    let a = i; while (a > 0 && days[a].wd !== 1 && days[a-1].phase === days[i].phase) a--;
+    const list = []; for (let k=a; k<N && list.length<7; k++){ if (k>a && days[k].wd===1) break; list.push(k); }
+    return `<h2>${T("Неделя")} ${fmt(days[list[0]].date)} – ${fmt(days[list[list.length-1]].date,true)}</h2>
+      <div class="weekgrid" style="margin-top:12px">${list.map(k => { const d = days[k]; const pr = d.proc.filter(x=>x.k!=="info"); return `<button class="wd" data-d="${k}"><span><b>${WD[d.wd]} ${fmt(d.date)}</b><br><span class="muted" style="font-size:12px">${d.tithi_display} ${T("ЛД")} · ${esc(MO[d.month].ru)}</span></span>${moonSVG(d,30)}<span style="font-size:13px">${pr.length?esc(pr.map(x=>x.t).join(" · ")).slice(0,160):`<span class="muted">${T("без процедур")}</span>`}</span><span class="dim">${d.warn.length?`⚠ ${d.warn.length}`:""}</span></button>`; }).join("")}</div>`;
+  }
+  function yearView(){
+    const ev = D.events.filter(e => idx[e.date]!=null && ["sankranti","winter_solstice","summer_solstice","spring_equinox","autumn_equinox"].includes(e.kind));
+    return `<h2>${T("Весь период: ")}${fmt(days[0].date,true)} — ${fmt(days[N-1].date,true)}</h2>
+      <h3>${T("Сезоны (лунный счёт)")}</h3><div class="cards">${periods.filter(p=>p.e>days[0].date).map(p => `<button class="pc" data-p="${periods.indexOf(p)}" style="border-left:5px solid ${seasonColor(p.season)}"><b class="big" style="font-size:22px">${S[p.season].name}</b><span class="skt">${S[p.season].ru}</span><span class="num">${fmt(p.start,true)} — ${fmt(p.end,true)}</span><span class="muted" style="font-size:12.5px">${p.months.map(m=>MO[m.name].ru).join(" + ")}</span></button>`).join("")}</div>
+      <h3>${T("Солнце: санкранти, солнцестояния, равноденствия (Дублин)")}</h3>
+      <div class="tblwrap"><table class="cmp"><tr><th>${T("Дата")}</th><th>${T("Время")}</th><th>${T("Событие")}</th></tr>${ev.map(e => `<tr><td class="num">${fmt(e.date,true)}</td><td class="num">${e.time}</td><td>${e.kind==="sankranti" ? T("Солнце входит в ") + RASHI_RU[e.rashi] + " (" + SG[e.rashi].skt + ")" : D.meta.ev_names[e.kind]}</td></tr>`).join("")}</table></div>`;
+  }
+  function renderDetail(){
+    const det = $("#detail"); const p = periodOfIdx(cur); let h = crumbs();
+    if (level==="year") h += yearView(); else if (level==="season") h += seasonView(p); else if (level==="phase") h += phaseView(p, days[cur].phase); else if (level==="week") h += weekView(cur); else h += dayCard(cur);
+    det.innerHTML = h;
+    det.querySelectorAll("[data-lv]").forEach(b => b.onclick = () => select(cur, b.dataset.lv));
+    det.querySelectorAll("[data-d]").forEach(b => b.onclick = () => select(+b.dataset.d, "day"));
+    det.querySelectorAll("[data-w]").forEach(b => b.onclick = () => select(+b.dataset.w, "week"));
+    det.querySelectorAll("[data-p]").forEach(b => b.onclick = () => { const pp = periods[+b.dataset.p]; select(idx[pp.s] != null ? idx[pp.s] : 0, "season"); });
+  }
+  function select(i, lv){ cur = Math.max(0, Math.min(N-1, i)); if (lv) level = lv; STATE.cur = cur; STATE.level = level; $("#slider").value = cur; renderTL(); renderTree(); renderDetail(); }
+
+  // ── вкладки «Шесть сезонов», «Словарь», «Расчёты»
+  function renderSeasonsPane(){
+    const pane = $("#pane-seasons");
+    pane.innerHTML = `<div class="card"><div class="layers" id="s-pick">${D.season_order.map(k=>`<button class="chip" data-s="${k}" aria-pressed="false" style="border-left:4px solid ${seasonColor(k)}">${S[k].name}</button>`).join("")}</div><div id="s-body" class="detail" style="margin-top:12px"></div></div>`;
+    const show = k => { pane.querySelectorAll("[data-s]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.s===k)));
+      const s = S[k]; $("#s-body").innerHTML = `<div class="row" style="align-items:center"><h2>${s.name} · ${s.ru}</h2><span class="deva" style="font-size:22px">${s.deva}</span></div><p class="skt">${s.months.map(m=>MO[m].ru).join(" + ")}</p><p style="max-width:70ch">${esc(s.summary)}</p>${seasonBlocks(s,false)}`; };
+    pane.querySelectorAll("[data-s]").forEach(b => b.onclick = () => show(b.dataset.s)); show(days[cur].season);
+  }
+  function renderGloss(){
+    const pane = $("#pane-gloss"); const cats = [...new Set(D.glossary.map(g=>g.cat))];
+    pane.innerHTML = `<div class="card"><label for="gq" class="sub">${T("Поиск по словарю")}</label><br><input id="gq" class="search" placeholder="${T("например: санчая, гуггул, вирья")}"><p class="sub">${esc(D.meta.spelling_note)}</p><div id="gbody"></div></div>`;
+    const draw = q => { q = (q||"").toLowerCase(); $("#gbody").innerHTML = cats.map(c => { const gs = D.glossary.filter(g => g.cat===c && (!q || (g.term+g.def_+(g.alt||"")).toLowerCase().includes(q))); if (!gs.length) return "";
+      return `<h3>${esc(c)}</h3><div class="gl">${gs.map(g => `<div class="g"><b>${esc(g.term)}</b> <span class="deva">${esc(g.deva)}</span><div style="font-size:14px">${esc(g.def_)}</div>${g.alt?`<div class="src" style="white-space:normal">${T("как в таблице: ")}${esc(g.alt)}</div>`:""}</div>`).join("")}</div>`; }).join(""); };
+    $("#gq").oninput = e => draw(e.target.value); draw("");
+  }
+  function renderAbout(){
+    const lunar = periods.filter(p=>p.e>days[0].date), sid = D.events.filter(e=>e.kind==="sid_ritu"), trop = D.events.filter(e=>e.kind==="trop_ritu");
+    const rowsT = lunar.map(p => { const sv = sid.find(e=>e.ritu===p.season && Math.abs(new Date(e.date)-new Date(p.start))<80*864e5); const tv = trop.find(e=>e.ritu===p.season && Math.abs(new Date(e.date)-new Date(p.start))<80*864e5);
+      const dd = e => e ? Math.round((new Date(p.start)-new Date(e.date))/864e5) : null;
+      return `<tr><td><b>${S[p.season].name}</b></td><td class="num">${fmt(p.start,true)}</td><td class="num">${sv?fmt(sv.date,true)+` <span class="muted">(${dd(sv)>0?"+":""}${dd(sv)} ${T("дн.")})</span>`:"—"}</td><td class="num">${tv?fmt(tv.date,true)+` <span class="muted">(${dd(tv)>0?"+":""}${dd(tv)} ${T("дн.")})</span>`:"—"}</td></tr>`; }).join("");
+    $("#pane-about").innerHTML = `<div class="card detail"><h2>${T("Как посчитано")}</h2><p style="max-width:75ch">${esc(D.meta.method)}</p>
+      <p class="muted">${T("Место:")} ${D.meta.place} (${D.meta.lat}, ${D.meta.lon}), ${T("время Europe/Dublin. Айанамша")} ${D.meta.ayanamsa}. ${esc(D.meta.ephemeris)}.</p>
+      <h3>${T("Сравнение начала сезонов")}</h3><p class="sub">${T("В скобках — на сколько дней лунный сезон позже солнечного.")}</p>
+      <div class="tblwrap"><table class="cmp"><tr><th>${T("Сезон")}</th><th>${T("Лунный (основной)")}</th><th>${T("Сидерический солнечный (Vedic Ritu)")}</th><th>${T("Тропический (Drik Ritu)")}</th></tr>${rowsT}</table></div>
+      <h3>${T("Важно про 2026–27")}</h3><ul class="items"><li>${T("В мае–июне 2026 был вставной месяц (адхика Джйештха), поэтому лунные месяцы в этом году «поздние»: Хеманта начинается 9 декабря 2026, а не 9 ноября.")}</li><li>${T("Пурвакарма по образцу 2021: 6-й день (последнее пропаривание) — первый день с Пурнимой на восходе, виречана — на следующий день. В лекции о весне вариант: начинать гхи с полнолуния.")}</li><li>${T("Группы накшатр (угра, тикшна) — дополнение из классической мухурты, в материалах их нет.")}</li></ul>
+      <h3>${T("Источники")}</h3><ul class="items">${D.meta.sources.map(s=>`<li>${esc(s)}</li>`).join("")}</ul>
+      <p class="sub">${T("Данные лежат отдельным файлом data.json рядом со страницей.")}</p></div>`;
+  }
+  document.querySelectorAll("nav.tabs button").forEach(b => b.onclick = () => { STATE.tab = b.dataset.tab;
+    document.querySelectorAll("nav.tabs button").forEach(x => x.setAttribute("aria-selected", String(x===b)));
+    ["cal","seasons","gloss","about"].forEach(k => $("#pane-"+k).classList.toggle("hidden", k!==b.dataset.tab));
+    if (b.dataset.tab==="seasons") renderSeasonsPane();
+  });
+
+  $("#slider").max = N-1; $("#slider").oninput = e => select(+e.target.value, "day");
+  $("#prev").onclick = () => select(cur-1, "day"); $("#next").onclick = () => select(cur+1, "day");
+  $("#today").onclick = () => select(todayIdx != null ? todayIdx : cur, "day");
+  renderNow(); renderLayers(); renderGloss(); renderAbout(); select(cur, level);
+  if (STATE.tab !== "cal") document.querySelector(`nav.tabs button[data-tab="${STATE.tab}"]`).click();
+}
+
+let DRU = null, DEN = null;
+const getJSON = f => fetch(f).then(r => { if (!r.ok) throw new Error(f + " " + r.status); return r.json(); });
+function ensureEN(){ if (EN) return Promise.resolve(); return getJSON("en.json").then(m => { EN = m; for (const k in m) RU_OF[m[k]] = k; }); }
+function boot(){ setDicts();
+  if (LANG === "ru") { start(DRU); return Promise.resolve(); }
+  return ensureEN().then(() => { if (!DEN) DEN = deepTr(DRU); start(DEN); }); }
+function fail(e){ document.getElementById("detail").innerHTML = T("Не удалось загрузить данные: ") + e.message + T(". Обновите страницу."); }
+function setLang(l){ if (l === LANG) return; LANG = l; try { localStorage.setItem("ayur-lang", l); } catch(e) {} boot().catch(e => { LANG = "ru"; setDicts(); fail(e); }); }
+document.getElementById("lang-ru").onclick = () => setLang("ru");
+document.getElementById("lang-en").onclick = () => setLang("en");
+setDicts();
+(window.__DATA__ ? Promise.resolve(window.__DATA__) : getJSON("data.json")).then(d => { DRU = d; return boot(); }).catch(fail);
+})();
+</script>
+</body>
+</html>

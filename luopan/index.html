@@ -1,0 +1,596 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Лопань дома</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:wght@600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600&text=%E5%A3%AC%E5%AD%90%E7%99%B8%E4%B8%91%E8%89%AE%E5%AF%85%E7%94%B2%E5%8D%AF%E4%B9%99%E8%BE%B0%E5%B7%BD%E5%B7%B3%E4%B8%99%E5%8D%88%E4%B8%81%E6%9C%AA%E5%9D%A4%E7%94%B3%E5%BA%9A%E9%85%89%E8%BE%9B%E6%88%8C%E4%B9%BE%E4%BA%A5%E6%88%8A%E5%B7%B1%E5%A4%A9%E8%B4%B5%E4%BA%BA%E6%96%87%E6%98%8C%E5%92%B8%E6%B1%A0%E9%A9%BF%E9%A9%AC%E7%A6%84%E7%A5%9E%E7%BA%A2%E9%B8%BE%E8%89%B3%E5%AD%A4%E5%AF%A1%E5%AE%BF%E4%B8%89%E7%85%9E%E7%BE%8A%E5%88%83%E7%94%B2%E4%B9%99%E4%B8%99%E4%B8%81%E6%88%8A%E5%B7%B1%E5%BA%9A%E8%BE%9B%E5%A3%AC%E7%99%B8&display=swap">
+<style>
+/* Layout: app shell — controls on top, luopan circle as the main surface, explanation card beside it (below on phones). */
+:root{
+  --bg:#eef1ec; --panel:#f8faf6; --ink:#1d2421; --muted:#5d6862; --line:#c9d1ca;
+  --cinnabar:#b23a2a; --good:#2f7d4f; --bad:#b4372b; --warn:#a8741c;
+  --water:#2f5d8a; --wood:#3d7d4a; --fire:#c0392b; --earth:#a87b2f; --metal:#7c838c;
+  --maria:#7a3f98; --peter:#1f6f8b; --wall:#3b433f; --room:#fbfcfa;
+  --f-display:"Spectral",Georgia,serif; --f-body:"IBM Plex Sans",system-ui,sans-serif; --f-mono:"IBM Plex Mono",ui-monospace,monospace;
+  --f-han:"Noto Serif SC","Songti SC","SimSun",serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#121715; --panel:#1a201d; --ink:#e4e9e5; --muted:#9aa59f; --line:#2f3833;
+  --cinnabar:#e0624f; --good:#4fae77; --bad:#e2604f; --warn:#d39a3c;
+  --water:#6f9fd0; --wood:#71b47e; --fire:#ec6a5a; --earth:#d1a556; --metal:#aab1ba;
+  --maria:#c48ae0; --peter:#5fb8d6; --wall:#c7d0ca; --room:#161c19; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121715; --panel:#1a201d; --ink:#e4e9e5; --muted:#9aa59f; --line:#2f3833;
+  --cinnabar:#e0624f; --good:#4fae77; --bad:#e2604f; --warn:#d39a3c;
+  --water:#6f9fd0; --wood:#71b47e; --fire:#ec6a5a; --earth:#d1a556; --metal:#aab1ba;
+  --maria:#c48ae0; --peter:#5fb8d6; --wall:#c7d0ca; --room:#161c19; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:16px 40px}
+.app{max-width:1240px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+h1,h3{font-family:var(--f-display);font-weight:600;margin:0;text-wrap:balance}
+h1{font-size:26px} h3{font-size:20px;line-height:1.25}
+h4{margin:6px 0 0;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:600}
+p{margin:0}
+.han{font-family:var(--f-han);font-weight:600} .han.big{font-size:30px;vertical-align:-4px} .han.small{font-size:14px;color:var(--muted)}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.bar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.top{justify-content:space-between}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--panel)}
+.seg button{font:inherit;font-size:14px;border:0;background:transparent;color:var(--ink);padding:7px 12px;cursor:pointer;border-right:1px solid var(--line)}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.btn{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;padding:6px 10px;cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,.hit:focus-visible,.act:focus-visible{outline:2px solid var(--cinnabar);outline-offset:2px}
+input[type=date],select{font:inherit;font-size:14px;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 8px}
+.daychip{font-size:13px;color:var(--muted)} .daychip .han{color:var(--ink);font-size:15px} .daychip b{color:var(--ink)}
+.main{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:880px){.main{grid-template-columns:1fr}}
+.stage{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px;min-width:0;display:flex;flex-direction:column;gap:6px}
+svg{width:100%;height:auto;display:block;touch-action:manipulation;user-select:none}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--muted);padding:0 6px 4px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.side{display:flex;flex-direction:column;gap:12px;min-width:0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:9px;min-width:0;scroll-margin-top:12px}
+.eyebrow{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.chip{display:inline-block;font-size:12px;padding:1px 8px;border-radius:999px;color:#fff;font-weight:600;margin-right:4px}
+.chip.g{background:var(--good)} .chip.b{background:var(--bad)} .chip.w{background:var(--warn)}
+.tg{color:var(--good)} .tb{color:var(--bad)} .tw{color:var(--warn)}
+.recs{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:3px}
+ul.clean{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px}
+.warnline{border-left:3px solid var(--bad);padding:4px 0 4px 10px;background:color-mix(in srgb,var(--bad) 8%,transparent)}
+.okline{border-left:3px solid var(--good);padding:4px 0 4px 10px;background:color-mix(in srgb,var(--good) 8%,transparent)}
+.small{font-size:12.5px;color:var(--muted)}
+.strip{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px}
+.strip div{border-radius:5px;text-align:center;padding:3px 0;font-size:10.5px;color:var(--muted);background:var(--bg)}
+.strip b{display:block;font-family:var(--f-mono);font-size:13px;color:var(--ink)}
+.strip .g{background:color-mix(in srgb,var(--good) 24%,var(--bg))} .strip .b{background:color-mix(in srgb,var(--bad) 28%,var(--bg))}
+.strip .now{outline:2px solid var(--ink)}
+.dates{border:1px solid var(--line);border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:6px;background:var(--bg)}
+.dates li{font-size:14px}
+.why summary{font-family:var(--f-body);font-size:12.5px;font-weight:500;color:var(--muted);cursor:pointer}
+.who-M{color:var(--maria);font-weight:600} .who-P{color:var(--peter);font-weight:600}
+details.box{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+details.box>summary{cursor:pointer;font-family:var(--f-display);font-weight:600;font-size:17px}
+.act{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.act:last-of-type{border-bottom:0}
+.act .ic{font-size:18px;grid-row:span 3}
+.act .st{justify-self:start;font-size:12px;font-family:var(--f-mono);padding:2px 8px;border-radius:5px;color:#fff}
+.st.g{background:var(--good)} .st.b{background:var(--bad)} .st.w{background:var(--warn)}
+.act small{color:var(--muted)}
+#keyList{display:flex;flex-wrap:wrap;gap:6px;padding-top:8px}
+.key{font:inherit;font-size:13px;display:inline-flex;gap:6px;align-items:center;border:1px solid var(--line);border-radius:999px;padding:4px 10px;background:var(--bg);color:var(--ink);cursor:pointer}
+.key span{font-size:15px}
+svg text{font-family:var(--f-body)}
+.hit{cursor:pointer;outline:none}
+</style>
+
+<div class="app">
+  <div class="bar top">
+    <h1>Лопань дома</h1>
+    <div class="bar">
+      <div class="seg" role="group" aria-label="Language / Язык"><button data-lang="ru">RU</button><button data-lang="en">EN</button></div>
+      <div class="seg" role="group" aria-label="Масштаб"><button data-scope="room">Спальня</button><button data-scope="house">Весь дом</button></div>
+      <input type="date" id="date" aria-label="Дата"><button class="btn" id="today">Сегодня</button><button class="btn" id="help">Как пользоваться</button>
+    </div>
+  </div>
+  <div class="bar">
+    <div class="seg" role="group" aria-label="Слой"><button data-layer="st">Звёзды</button><button data-layer="fs">Летящие</button><button data-layer="mtn">24 горы</button><button data-layer="bzM">Ба Чжай · Партнёр А</button><button data-layer="bzP">Ба Чжай · Партнёр Б</button></div>
+    <select id="who" aria-label="Чьи звёзды"><option value="MP">Партнёр А + Партнёр Б</option><option value="M">только Партнёр А</option><option value="P">только Партнёр Б</option></select>
+    <select id="method" aria-label="Деление дома"><option value="pie">лучи 45° от центра</option><option value="grid">сетка 3×3</option></select>
+    <select id="her" aria-label="Подписи"><option value="1">показать твои подписи</option><option value="0">без твоих подписей</option></select>
+    <span class="daychip" id="daychip"></span>
+  </div>
+  <div class="main">
+    <div class="stage"><svg id="svg" role="img" aria-label="Лопань"></svg><div class="legend" id="legend"></div></div>
+    <div class="side">
+      <div class="card" id="card"></div>
+      <details class="box" open><summary>Значки звёзд</summary><div id="keyList"></div></details>
+      <details class="box"><summary>Активации — ближайшие даты</summary><div id="actList"></div></details>
+    </div>
+  </div>
+</div>
+<script>
+/* ===== i18n: RU (original) / EN. Switch stores the choice and reloads. ===== */
+var LANG='ru';
+try{var _h=(location.hash||'').slice(1);if(_h==='en'||_h==='ru')LANG=_h;else{var _s=localStorage.getItem('luopan-lang');if(_s==='en'||_s==='ru')LANG=_s}}catch(e){}
+const LUO_EN={" (слабее)":" (weaker)"," Лучше активировать лошадь по другой ветви (亥).":" Better to activate the horse via the other branch (亥)."," — Жёлтая пятёрка, нужен металл у входа":" — Yellow Five, put metal by the entrance","\">У тебя подписано":"\">You labelled it","\">год":"\">year","\">мес":"\">mo","% · звёзды":"% · stars","(левая цифра) отвечает за здоровье, людей и отношения и работает там, где спят и сидят.":"(left digit) governs health, people and relationships, and works where you sleep and sit.","(правая) отвечает за деньги и активность и работает там, где движение, двери, вода.":"(right digit) governs money and activity, and works where there is movement, doors, water.",") сталкивается с ветвью рождения:":") clashes with a birth branch:",") через угол на":") around the corner onto the","), сектор":"), sector","). Меняется с солнечным годом (4 февраля) или месяцем.":"). It changes with the solar year (4 February) or month.",", водная":", water",", где звёзды дома":", where the house stars are",", звёзды дома":", house stars",", и подходящих дней нет. infengi в таких случаях пишет «не подходит для:":", so there are no suitable days. In such cases infengi writes “not suitable for:",", месяц":", month",". Гора лежит в секторе":". The mountain lies in sector",". Поэтому каждый день этой ветви конфликтует с":". So every day of this branch clashes with","192° · Юг 3 · 丁":"192° · South 3 · 丁","24 горы":"24 mountains","3 уб.":"3 K.","3 уб. мес.":"3 K. mo.",": горная":": mountain",": здоровье.":": health.",": отношения, гармония в паре.":": relationships, harmony in the couple.","; год":"; year","<li>Держать в порядке — этого достаточно</li>":"<li>Keep it in order, that’s enough</li>","<li>Держать крышки закрытыми, сток чистым, без застоя</li><li>Посадить рядом кусты или поставить кадку с растением — «замок» на выход воды</li>":"<li>Keep the covers closed and the drain clean, with no standing water</li><li>Plant shrubs nearby or put a potted plant there: a “lock” on the water’s exit</li>","<p class=\"small\">Главная линия идёт под комнатой 3 с северо-запада на северо-восток и дальше по улице на восток. Сток под жилой комнатой — минус для сна в ней.</p>":"<p class=\"small\">The main line runs under room 3 from north-west to north-east and on along the street to the east. A drain under a living room is a minus for sleeping there.</p>","<p class=\"small\">Личных звёзд здесь нет.</p>":"<p class=\"small\">No personal stars here.</p>","<p class=\"small\">Нажми на значок, чтобы прочитать, что он значит. На кольце буква в кружке показывает, чья звезда.</p>":"<p class=\"small\">Tap an icon to read what it means. On the ring, the letter in the small circle shows whose star it is.</p>","<p class=\"small\">Первая подходящая дата и час. Нажми на строку — откроется гора со всеми датами.</p>":"<p class=\"small\">The first suitable date and hour. Tap a row to open the mountain with all dates.</p>","<p class=\"small\">Под этой комнатой проходит главная линия канализации — для сна это минус.</p>":"<p class=\"small\">The main sewer line runs under this room, which is a minus for sleeping.</p>","<p class=\"warnline\">В этот период сюда пришла 2 или 5: сектор особенно чувствителен, нужен металл и покой.</p>":"<p class=\"warnline\">In this period a 2 or 5 has arrived here: the sector is especially sensitive, it needs metal and calm.</p>","<span><i style=\"background:var(--good)\"></i>благоприятные сектора по Гуа</span><span><i style=\"background:var(--bad)\"></i>неблагоприятные</span>":"<span><i style=\"background:var(--good)\"></i>favourable sectors by Gua</span><span><i style=\"background:var(--bad)\"></i>unfavourable</span>","<span><i style=\"background:var(--good)\"></i>водосток</span><span><i style=\"background:var(--bad)\"></i>узел канализации, пунктир — главная линия</span><span><i style=\"background:var(--warn)\"></i>проём</span><span><i style=\"background:var(--fire)\"></i>плита</span>":"<span><i style=\"background:var(--good)\"></i>drain</span><span><i style=\"background:var(--bad)\"></i>sewer junction, dashed: main line</span><span><i style=\"background:var(--warn)\"></i>opening</span><span><i style=\"background:var(--fire)\"></i>hob</span>","<span><i style=\"background:var(--maria)\"></i>А — Партнёр А</span><span><i style=\"background:var(--peter)\"></i>Б — Партнёр Б</span><span>сплошной круг — добрая звезда, пунктир — опасная</span>":"<span><i style=\"background:var(--maria)\"></i>A — Partner A</span><span><i style=\"background:var(--peter)\"></i>B — Partner B</span><span>solid circle: helpful star, dashed: dangerous</span>","<span>крупные цифры — горная · водная звезда дома</span><span><i style=\"background:var(--good)\"></i>«год», «мес» — звезда года и месяца на выбранную дату</span><span><i style=\"background:var(--bad)\"></i>красные таблички у кольца — помехи года и месяца</span>":"<span>large digits: the house’s mountain · water star</span><span><i style=\"background:var(--good)\"></i>“year”, “mo”: year and month star for the chosen date</span><span><i style=\"background:var(--bad)\"></i>red tags by the ring: afflictions of the year and month</span>","<span>наведи или нажми на любой значок</span>":"<span>hover or tap any icon</span>","«Грязный» персик: страстные, скандальные увлечения, измены, сплетни.":"A “dirty” peach blossom: passionate, scandalous affairs, infidelity, gossip.","«Три убийства» вашей собственной ветви — то же правило, что у годовых Трёх убийств, только от ветви года или дня рождения. Этот сектор идёт против вашей энергии.":"The “Three Killings” of your own branch: the same rule as the annual Three Killings, only counted from the birth year or day branch. This sector goes against your energy.","«полная потеря»: тяжёлые болезни, банкротство — худшее":"“total loss”: serious illness, bankruptcy; the worst","«пять духов»: пожары, кражи, ссоры, интриги":"“five ghosts”: fires, theft, quarrels, intrigue","«шесть убийств»: скандалы, суды, проблемы в любви":"“six killings”: scandals, lawsuits, trouble in love","° · гора":"° · mountain","° — на границе Юго-востока и Юга. В 2026 году на Юге годовая 5, поэтому выбранный удачный день был правильной защитой.":"°, on the border of South-east and South. In 2026 the South has annual 5, so the chosen auspicious day was the right protection.","· день «":"· day «","· месячная":"· monthly","Ак":"Ac","Академик и Лошадь партнёра А — учёба, тексты, поездки":"Partner A’s Academic and Horse: study, writing, travel","Активации — ближайшие даты":"Activations: upcoming dates","Активировать светом, движением, живыми растениями":"Activate with light, movement, living plants","БЧ":"NP","Ба Чжай":"Ba Zhai","Ба Чжай · Партнёр А":"Ba Zhai · Partner A","Ба Чжай · Партнёр Б":"Ba Zhai · Partner B","Ба Чжай А / Б":"Ba Zhai A / B","Бедствия и болезни":"Disasters and illness","Без красного и без земли (керамика, камни)":"No red and no earth (ceramics, stones)","Без лишнего металла (7 усиливается)":"No extra metal (7 gets stronger)","Без лишних растений":"No extra plants","Белая восьмёрка":"White Eight","Белая единица":"White One","Белая шестёрка":"White Six","Бин":"Bing","Благородный партнёра А (но здесь же Ша персика партнёра Б)":"Partner A’s Noble (but Partner B’s Peach Sha is here too)","Благородный партнёра А (но здесь же её Ша)":"Partner A’s Noble (but her Sha is here too)","Благородный и Лошадь по дню партнёра Б (но Одиночество и 5-2)":"Partner B’s Noble and Horse by day (but Loneliness and 5-2)","Благородный человек":"Nobleman","Ближайшие дни активации":"Upcoming activation days","Ближайшие дни и часы активации":"Upcoming activation days and hours","Большое процветание":"Great prosperity","Брак, помолвка, свадьба, радостные события в любви. Для пары — тепло и гармония.":"Marriage, engagement, wedding, happy events in love. For a couple: warmth and harmony.","Будущая ванная":"Future bathroom","Бык":"Ox","В":"E","В ближайшие 8 месяцев подходящих дней нет":"No suitable days in the next 8 months","В каких секторах лежит":"Which sectors it lies in","Ванная":"Bathroom","Спальня":"Bedroom","Ваши звёзды на этой горе":"Your stars on this mountain","Великий генерал года — ветвь года. Не тревожить: ремонт, сверление, шум; не сидеть к нему лицом в важных делах.":"The Grand Duke of the year, the year branch. Don’t disturb it with renovation, drilling, noise; don’t sit facing it for important matters.","Весь дом":"Whole house","Ветвь, противоположная ветви месяца: весь месяц гора ослаблена.":"The branch opposite the month branch: the mountain is weakened all month.","Вода":"Water","Водная":"Water","Водосток с трапом (R.W.P / G.T)":"Drain with a gully trap (R.W.P / G.T)","Восток":"East","Вход светлый, чистый, свободный":"Keep the entrance bright, clean and clear","Вэй":"Wei","Главная звезда помощи. Притягивает покровителей, клиентов, поддержку в трудный момент, полезные знакомства. Её активируют перед переговорами, собеседованиями, важными просьбами.":"The main helper star. Attracts patrons, clients, support in hard times, useful contacts. Activate it before negotiations, interviews, important requests.","Главная линия канализации":"Main sewer line","Главный вход":"Main entrance","Главный вход, Юг 3 · 192°":"Main entrance, South 3 · 192°","Год · месяц в СЗ (красное — пришла 2 или 5)":"Year · month in NW (red: a 2 or 5 has arrived)","Гора":"Mountain","Горная":"Mountain","Гуй":"Gui","Гэн":"Geng","Гэнь":"Gen","Дата":"Date","Две Чёрных и Пять Жёлтых: катастрофы, разорение, аварии, серьёзные болезни, развод. Не спать, не ставить дверь, не активировать. Положительная сторона («огромное богатство») проявляется только в 2 и 5 периодах.":"Two Black and Five Yellow: catastrophes, ruin, accidents, serious illness, divorce. Don’t sleep here, don’t put a door here, don’t activate. The positive side (“enormous wealth”) shows only in periods 2 and 5.","Дверь в проёме — межкомнатная, дом она не разделяет.":"The door in the opening is an internal door; it doesn’t divide the house.","Движение: поездки, переезды, смена работы, продвижение, ускорение дел. Активируют перед поездками и новыми проектами.":"Movement: trips, moving house, job changes, promotion, speeding things up. Activate before trips and new projects.","Деление дома":"House division","День — той же ветви, что и гора. Исключены дни: столкновение с годом и месяцем, столкновение с ветвями года и дня рождения, Тай Суй / Суй По / Три убийства года и месяца на этой горе, звёзды 2 и 5 года или месяца в секторе, дни смены солнечного месяца, Четырёх разделений и Четырёх исчезновений. Первыми идут дни с хорошими офицерами (Устранение, Полнота, Стабильность, Удержание, Успех, Открытие). Часы — та же ветвь, шесть союзов или тройственный союз, без столкновений с днём, месяцем, годом и вами. Время дублинское, с учётом летнего. Час Крысы не предлагается: он делится полуночью. Ци Мэнь здесь не учитывается — сверяй с infengi.":"The day has the same branch as the mountain. Excluded days: clash with the year and month, clash with the birth year and day branches, Tai Sui / Sui Po / Three Killings of the year and month on this mountain, stars 2 and 5 of the year or month in the sector, days when the solar month changes, the Four Separations and Four Extinctions. Days with good officers come first (Remove, Full, Stable, Initiate, Success, Open). Hours: the same branch, Six Harmonies or Three Harmonies, with no clash with the day, month, year or you. Dublin time, including summer time. The Rat hour isn’t offered: midnight splits it. Qi Men isn’t considered here, so check with infengi.","Деньги 9 периода":"Money of period 9","Деньги и документы сюда не класть":"Don’t keep money and documents here","Дерево":"Wood","Держать дверь свободной и светлой":"Keep the door clear and bright","Дин":"Ding","Доход Лу партнёра А — сектор Цзюэ Мин и 3-4":"Partner A’s Lu income star: Jue Ming sector and 3-4","Дракон":"Dragon","Жэнь":"Ren","Жёлтая пятёрка":"Yellow Five","З":"W","Закрытие":"Close","Запад":"West","Звезда Академика":"Academic star","Звезда дохода Лу":"Lu income star","Звезда месяца в этом секторе (зелёные — хорошие, красные — 2, 3, 5, 7)":"Month star in this sector (green: good, red: 2, 3, 5, 7)","Звезда одиночества":"Loneliness star","Звёзды":"Stars","Здесь водная":"Here the water star is","Зелёная четвёрка":"Green Four","Земля":"Earth","Змея":"Snake","Значки звёзд":"Star icons","И":"Yi","Инь":"Yin","Инь Вода":"Yin Water","Инь Дерево":"Yin Wood","Инь Металл":"Yin Metal","Инь Огонь":"Yin Fire","Как выбраны дни и часы":"How the days and hours are chosen","Как использовать":"How to use it","Как пользоваться":"How to use","Карьера и бизнес, новые идеи, шанс найти хорошую работу или получить повышение, ясный ум. Минусы: сплетни, охлаждение в браке, искушения, интриги. Водная 9 — текущая звезда богатства: её активируют движением, светом, дверью или окном.":"Career and business, new ideas, a chance to find a good job or get promoted, a clear mind. Minuses: gossip, cooling in marriage, temptations, intrigue. Water 9 is the current wealth star: activate it with movement, light, a door or a window.","Керамика и земля поддерживают 8":"Ceramics and earth support the 8","Коза":"Goat","Комбинация скандалов":"Scandal combination","Комната 1":"Room 1","Комната 3":"Room 3","Комната 3":"Room 3","Комната ·":"Room ·","Комната с окном на улицу":"Room with a street window","Комнаты в этом секторе":"Rooms in this sector","Кошелёк, рабочие документы, касса или счета в секторе.":"Wallet, work documents, cash box or bills in the sector.","Красная семёрка":"Red Seven","Красный Луань":"Red Luan","Кровать 150 × 200 · изголовье у западной стены":"Bed 150 × 200 · headboard against the west wall","Кровать 150 × 200, изголовье на запад":"Bed 150 × 200, headboard to the west","Кролик":"Rabbit","Крыса":"Rat","Кунь":"Kun","Кухня (нов.)":"Kitchen (new)","Кухня (стар.)":"Kitchen (old)","Кухня новой части":"Kitchen in the new part","Кухня старой части":"Kitchen in the old part","Летящие":"Flying","Лн":"HL","Лопань":"Luopan","Лопань вашего дома":"Your home’s luopan","Лопань дома":"Home luopan","Лошадь":"Horse","Лу":"Lu","Лш":"TH","Лю Ша":"Liu Sha","А":"A","Мао":"Mao","Партнёр А":"Partner A","Партнёр А + Партнёр Б":"Partner A + Partner B","Масштаб":"Scale","Место — тяжёлое по летящим звёздам":"The place is heavy by flying stars","Металл":"Metal","Металл и вода поддерживают":"Metal and water support it","Металл на подоконник и у стены":"Metal on the windowsill and by the wall","Металл: латунь, медь, бронза, тяжёлые металлические вещи":"Metal: brass, copper, bronze, heavy metal objects","Мягкий красный цвет или тёплый свет гасит ссоры (3)":"Soft red or warm light calms quarrels (3)","Мягкий тёплый свет успокаивает 3-4":"Soft warm light calms 3-4","На":"On the","На этой же горе":"On the same mountain","Нажми на любой значок, сектор или гору — здесь появится объяснение.":"Tap any icon, sector or mountain and the explanation appears here.","Накопления любого рода: зарплата, сбережения, собственность, расширение дела. Всё — только через постоянный труд. Минус: медленное продвижение, застой. В 9 периоде восьмёрка уходящая, но ещё помогает.":"Accumulation of every kind: salary, savings, property, business growth. All only through steady work. Minus: slow progress, stagnation. In period 9 the eight is retreating but still helps.","Направление сна — отличное":"Sleeping direction: excellent","Не активировать, кровать сюда не ставить.":"Don’t activate, don’t put the bed here.","Не активировать, не сидеть к нему спиной, не начинать здесь ремонт.":"Don’t activate, don’t sit with your back to it, don’t start renovation here.","Не активировать, не ставить сюда кровать":"Don’t activate, don’t put the bed here","Не активировать, особенно в паре.":"Don’t activate, especially as a couple.","Не активировать.":"Don’t activate.","Не делать здесь ремонт и не шуметь":"No renovation or noise here","Не загромождать":"Don’t clutter","Немного земли (керамика) гасит избыток огня":"A little earth (ceramics) tames the excess fire","Нефритовая тройка":"Jade Three","Нж":"Bl","Ничего красного, свечей, керамики, камней и кристаллов":"Nothing red, no candles, ceramics, stones or crystals","Обаяние, привлекательность, романтика, популярность. Классика считает его и от года, и от дня. Распространённая трактовка: от года — общая привлекательность и новые знакомства, от дня — близкие личные отношения.":"Charm, attractiveness, romance, popularity. The classics count it from both the year and the day. A common reading: from the year, general attractiveness and new acquaintances; from the day, close personal relationships.","Обезьяна":"Monkey","Общая зона пары: Луань партнёра А; Благородный, Академик и Персик партнёра Б":"The couple’s shared zone: Partner A’s Luan; Partner B’s Noble, Academic and Peach","Огонь":"Fire","Од":"Lo","Опасность":"Danger","Открытие":"Open","Б":"B","Парные предметы, совместное фото, розовые или красные цветы.":"Paired objects, a photo together, pink or red flowers.","Переключи метод деления сверху, чтобы сравнить.":"Switch the division method at the top to compare.","Персик партнёра А — сектор 2-5, только коротко":"Partner A’s Peach: sector 2-5, briefly only","Персик по дню и Лу партнёра Б":"Partner B’s Peach by day and Lu","Персональные ша":"Personal sha","Петух":"Rooster","Партнёр Б":"Partner B","Плита":"Hob","По нему считается карта дома: 8 период, фасад Юг 3, на входе":"The house chart is cast from it: period 8, facing South 3, the entrance has","По этому методу больше всего":"By this method the largest share is","Подписи":"Labels","Полнота":"Full","Положение двери на плане приблизительное.":"The door position on the plan is approximate.","Поменьше открытого огня и свечей (9-7 — огонь)":"Less open flame and candles (9-7 is fire)","Помеха · гора":"Affliction · mountain","Помехи сейчас":"Afflictions now","Посидеть или поработать в этом секторе в выбранный час, назначать важные встречи и звонки на это время.":"Sit or work in this sector at the chosen hour; schedule important meetings and calls for that time.","Поставить сюда рабочее место, книги или ноутбук; начинать учёбу и писать тексты в выбранный час.":"Put your desk, books or laptop here; start studying and writing at the chosen hour.","Прорублен в августе 2026 в несущей стене и соединил две части дома. По центру всего дома он лежит примерно на":"Cut in August 2026 through a load-bearing wall, joining the two parts of the house. From the centre of the whole house it lies at about","Проём между кухнями":"Opening between the kitchens","Проём между кухнями (август 2026)":"Opening between the kitchens (August 2026)","Пс":"PB","Пурпурная девятка":"Purple Nine","Путешествующая лошадь":"Travelling Horse","Пять Жёлтых и Две Чёрных: большие неудачи, опасные болезни (особенно ЖКТ), травмы, развод или вдовство. По Титовой: «не спите в этой комнате и в этом секторе комнаты, не используйте комнату с этой комбинацией на двери». Нельзя повторять её в малом тай-цзи.":"Five Yellow and Two Black: big misfortunes, dangerous illness (especially digestive), injuries, divorce or widowhood. Per Titova: “don’t sleep in this room or in this sector of a room, don’t use a room with this combination at the door.” Don’t repeat it in the small tai chi.","Рабочее место или вход сюда — к деньгам":"A desk or entrance here brings money","Рабочее место, переговоры, учёба":"Desk, negotiations, study","Рабочее место, учёба, книги":"Desk, study, books","Равновесие":"Balance","Радость и известность, но риск огня":"Joy and fame, but a fire risk","Развитие карьеры и бизнеса, новые идеи, известность, удача в деньгах, много удовольствий. Минусы: соблазны и сплетни, опасность пожара, сердце и кровь, кожа, органы дыхания. Горная 9 — текущая звезда 9 периода: место хорошо для сна, отдыха, здоровья.":"Career and business growth, new ideas, fame, luck with money, lots of pleasures. Minuses: temptations and gossip, fire hazard, heart and blood, skin, respiratory organs. Mountain 9 is the current star of period 9: a good place for sleep, rest and health.","Разр. мес.":"M. Br.","Разрушение":"Destruction","Разрушитель года — напротив Тай Суя. Ремонт и начинания в эту сторону ведут к потерям.":"The year breaker, opposite Tai Sui. Renovation and new ventures in this direction lead to losses.","Разрушитель месяца":"Month Breaker","Резкость, травмы, соперничество. Есть в таблице Skladchiki.":"Sharpness, injuries, rivalry. It’s in the Skladchiki table.","С":"N","СВ":"NE","СЗ":"NW","Самая тяжёлая пара":"The heaviest pair","Сбор":"Receive","Свежие цветы в вазе на время активации; увядшие сразу убирать.":"Fresh flowers in a vase during the activation; remove wilted ones at once.","Свинья":"Pig","Свободна ли гора от помех года и месяца":"Is the mountain free of year and month afflictions","Север":"North","Северо-восток":"North-east","Северо-запад":"North-west","Северо-запад ·":"North-west ·","Сегодня":"Today","Сейчас":"Now","Сейчас действует на гору":"Currently acting on mountain","Сейчас здесь годовая":"Right now there is annual","Середина кровати стоит на горе 亥 (СЗ3), изголовье — на 乾 (СЗ2), ноги уходят в Север и Северо-восток.":"The middle of the bed is on mountain 亥 (NW3), the headboard on 乾 (NW2), the feet extend into North and North-east.","Синь":"Xin","Скандальная и эмоциональная комбинация, случайные увлечения, траты на удовольствия. Плюсы: творчество, денежный успех.":"A scandalous and emotional combination, casual flings, spending on pleasures. Pluses: creativity, financial success.","Слив / водосток — нажми":"Drain / gully: tap","Слив — это место, где вода уходит из дома. В фэн-шуй вода — это деньги, поэтому важно, какая":"A drain is where water leaves the house. In feng shui water is money, so it matters which","Слой":"Layer","Собака":"Dog","Совпадает с расчётом.":"Matches the calculation.","Спальня":"Bedroom","Спальня / Весь дом":"Bedroom / Whole house","Стабильность":"Stable","Стабильный доход, оплачиваемая работа, ресурсы, «свой паёк».":"Steady income, paid work, resources, “your own rations”.","Стихия:":"Element:","Стоит в секторе Юг (огонь в огненном секторе, звёзды 8-8). Разберём в задаче про кухни.":"It stands in the South sector (fire in a fire sector, stars 8-8). We’ll go through it in the kitchens task.","Стоит рядом с центром дома (около метра), в секторе Север — это огонь в водном секторе возле сердца дома. Разберём в задаче про кухни.":"It stands near the centre of the house (about a metre away), in the North sector: fire in a water sector near the heart of the house. We’ll go through it in the kitchens task.","Суй По":"Sui Po","Сы":"Si","Сюй":"Xu","Сюнь":"Xun","Тай Суй":"Tai Sui","Тигр":"Tiger","Тише по огню: кухня в центре дома — это огонь в сердце дома":"Go easy on fire: a kitchen in the centre of the house is fire in the heart of the house","То же правило, что у годовых, только по ветви месяца.":"The same rule as the annual one, only by the month branch.","Трап с боковым вводом (B.I.G.T)":"Gully with a side inlet (B.I.G.T)","Три горы напротив «рамки» года. Не сидеть к ним спиной, не начинать здесь ремонт.":"Three mountains opposite the year’s “frame”. Don’t sit with your back to them, don’t start renovation here.","Три убийства":"Three Killings","Три убийства месяца":"Month Three Killings","Тянь И":"Tian Yi","У":"Wu","У Гуй":"Wu Gui","У входа":"Entry","Удержание":"Initiate","Узел канализации":"Sewer junction","Узкая комната у входа":"Narrow room by the entrance","Ум, карьера, власть":"Mind, career, authority","Усиливают её":"It is strengthened by","Успех":"Success","Установление":"Establish","Устранение":"Remove","Учёба и карьера":"Study and career","Учёба, экзамены, тексты, ясность ума, творческое письмо. Хорошо для блога, курсов, сдачи экзаменов, подготовки материалов.":"Study, exams, writing, clarity of mind, creative writing. Good for a blog, courses, exams, preparing materials.","Фасадная":"Street-facing","Фигурка лошади, чемодан или вещи в дорогу в секторе; бронировать поездки и запускать проекты в выбранный час.":"A horse figurine, a suitcase or travel things in the sector; book trips and launch projects at the chosen hour.","Фу Вэй":"Fu Wei","Хай":"Hai","Хо Хай":"Huo Hai","Холод и дистанция в отношениях, изоляция. У мужчин считается 孤辰, у женщин 寡宿 (в таблице Skladchiki их подписи перепутаны).":"Coldness and distance in relationships, isolation. For men it is counted as 孤辰, for women 寡宿 (the Skladchiki table has their labels swapped).","Хорошее место для сна":"A good place to sleep","Хорошо для сна и отдыха":"Good for sleep and rest","Ц":"C","Цветок персика":"Peach Blossom","Центр":"Centre","Центр не загромождать":"Don’t clutter the centre","Цзы":"Zi","Цзюэ Мин":"Jue Ming","Цзя":"Jia","Цянь":"Qian","Чоу":"Chou","Что делать":"What to do","Чьи звёзды":"Whose stars","Чэнь":"Chen","Чёрная двойка":"Black Two","ШП":"PS","Ша":"Sha","Ша цветения персика":"Peach Blossom Sha","Шэн Ци":"Sheng Qi","Шэнь":"Shen","Эмоции и творчество":"Emotions and creativity","Эмоции, ругань, крики и слёзы, ссоры до драки. Ветреность, большие импульсивные траты. Плюсы: ум, богатство за счёт учёбы, романтические перспективы. Минусы: обман, хищения, скандалы в семье.":"Emotions, swearing, shouting and tears, quarrels to the point of fights. Fickleness, big impulsive spending. Pluses: intellect, wealth through study, romantic prospects. Minuses: deceit, theft, family scandals.","Это благоприятная водная звезда, и через слив «утекают» деньги этого сектора.":"This is a favourable water star, and the sector’s money “leaks out” through the drain.","Это слабая или вредная водная звезда, и её уход из дома даже полезен.":"This is a weak or harmful water star, and its leaving the house is even helpful.","Ю":"You","ЮВ":"SE","ЮЗ":"SW","Юг":"South","Юго-восток":"South-east","Юго-запад":"South-west","Ян Вода":"Yang Water","Ян Дерево":"Yang Wood","Ян Жэнь («Нож»)":"Yang Ren (“Blade”)","Ян Металл":"Yang Metal","Ян Огонь":"Yang Fire","Янь Нянь":"Yan Nian","Ясная голова, прекрасная память, быстрая учёба, рост карьеры, успехи на экзаменах, высокие достижения, богатство через обучение. Минусы: головные боли, органы дыхания.":"A clear head, excellent memory, fast learning, career growth, exam success, high achievement, wealth through education. Minuses: headaches, respiratory organs.","Ясные мысли, рассудительность, хорошая память, удача на экзаменах, благосклонность начальства, рост карьеры. Власть и умение руководить, богатство.":"Clear thinking, good judgement, good memory, luck in exams, favour from superiors, career growth. Authority and leadership, wealth.","авг":"Aug","апр":"Apr","без твоих подписей":"without your labels","богатство, недвижимость. В 9 периоде уходящая, но ещё хорошая":"wealth, property. In period 9 it is retreating but still good","болезни (особенно ЖКТ), слабость, проблемы у женщин. Опасна в спальне. Лечится металлом":"illness (especially digestive), weakness, women’s problems. Dangerous in a bedroom. Cured with metal","в кухне новой части":"in the new part’s kitchen","в кухне старой части":"in the old part’s kitchen","весь дом":"whole house","власть, авторитет, помощь начальства, дисциплина":"authority, prestige, help from superiors, discipline","вода, аквариум, синий и чёрный цвет, волнистые формы":"water, an aquarium, blue and black, wavy shapes","водная звезда":"water star","вс":"Sun","вт":"Tue","год":"year","год и день 午":"year and day 午","год 午":"year 午","год 午, женщина":"year 午, female","год 申":"year 申","год 申, мужчина":"year 申, male","год·месяц":"year·month","дверь в коридор":"door to the hallway","дек":"Dec","день ·":"day ·","день Четырёх исчезновений":"a Four Extinctions day","день Четырёх разделений":"a Four Separations day","живые растения, зелёный цвет, вертикальные формы":"living plants, green, vertical shapes","звезда 2 или 5 в секторе":"star 2 or 5 in the sector","здоровье, исцеление, помощь врачей и наставников":"health, healing, help from doctors and mentors","и месячная":"and monthly","июл":"Jul","июн":"Jun","карьера, учёба, новые возможности, деньги ума. В 9 периоде — ближайшая будущая звезда, сильная":"career, study, new opportunities, money from the mind. In period 9 it is the nearest future star, strong","керамика, камни, жёлтый и терракотовый, квадратные формы":"ceramics, stones, yellow and terracotta, square shapes","кровать":"bed","левой (дверь)":"left (door)","лучи 45° от центра":"45° rays from the centre","лучи 45° от центра дома":"45° rays from the house centre","лучшее направление: деньги, успех, рост, удача в делах":"the best direction: money, success, growth, luck in business","май":"May","мар":"Mar","мая":"May","мелкие неудачи, препятствия, раздражение":"minor setbacks, obstacles, irritation","мес":"mo","месяц · годовая":"month · annual","металл, латунь, белый и металлик, круглые формы":"metal, brass, white and metallic, round shapes","ней":"her","нет в ближайшие 8 мес.":"none in the next 8 months","ним":"him","ноя":"Nov","окно":"window","окт":"Oct","от верхнего угла":"from the top corner","от левого угла":"from the left corner","отношения, брак, долголетие, гармония в паре":"relationships, marriage, longevity, harmony in a couple","пара":"couple","передней":"front","пн":"Mon","по году 申":"by year 申","по году 申 (так считает infengi)":"by year 申 (as infengi counts it)","по дню 酉":"by day 酉","показать твои подписи":"show your labels","помеха года/месяца на горе":"year/month affliction on the mountain","потери, кражи, обман, порезы. Гасится водой":"losses, theft, deceit, cuts. Tamed by water","правой (окно)":"right (window)","пт":"Fri","разрушитель месяца":"month breaker","самая опасная: беды, болезни, потери. Металл, тишина, никакого ремонта":"the most dangerous: misfortune, illness, losses. Metal, quiet, no renovation","сб":"Sat","сверху меняет год, месяц и подбор дней активации.":"at the top changes the year, month and the choice of activation days.","свет, лампы, красный цвет, треугольные формы":"light, lamps, red, triangular shapes","свободна":"free","сен":"Sep","сетка 3×3":"3×3 grid","см":"cm","смена солнечного месяца":"the solar month changes","спальня":"bedroom","ср":"Wed","ссоры, суды, сплетни, кражи. Гасится мягким огнём: красный, тёплый свет":"quarrels, lawsuits, gossip, theft. Tamed by soft fire: red, warm light","стабильность, личное развитие, медитация, ясность":"stability, personal growth, meditation, clarity","ствол дня 丁":"day stem 丁","ствол дня 戊":"day stem 戊","стене:":"wall:","стены (":"wall (","стоит в секторе слива.":"stands in the drain’s sector.","столкновение с вашей ветвью":"clash with your branch","столкновение с годом":"clash with the year","та же ветвь":"same branch","текущая звезда периода: радость, праздники, известность, рост. Усиливает всё рядом":"the current star of the period: joy, celebrations, fame, growth. Strengthens everything nearby","только Партнёр А":"Partner A only","только Партнёр Б":"Partner B only","триграмма Ветер":"trigram Wind","триграмма Гора":"trigram Mountain","триграмма Земля":"trigram Earth","триграмма Небо":"trigram Heaven","тройственный союз":"Three Harmonies","тыльной":"back","у тебя ":"yours: ","учёба, творчество, писательство, романтика":"study, creativity, writing, romance","фев":"Feb","чт":"Thu","шесть союзов":"Six Harmonies","шкаф":"wardrobe","янв":"Jan","— «большое процветание». Сейчас здесь годовая":": “great prosperity”. Right now there is annual","— звёзды дома в каждом секторе плюс звезда года и месяца на выбранную дату.":"— the house stars in each sector plus the year and month star for the chosen date.","— значки ваших символических звёзд на кольце: 🧙 благородный, 🐎 лошадь, 🍑 персик, 📚 академик, 💰 доход, 💞 Луань; опасные — 🥀 ▲ ☆ 🗡. Буква в кружке — чья звезда.":"— icons of your symbolic stars on the ring: 🧙 noble, 🐎 horse, 🍑 peach, 📚 academic, 💰 income, 💞 Luan; dangerous: 🥀 ▲ ☆ 🗡. The letter in the small circle shows whose star.","— личные направления по Гуа.":"— personal directions by Gua.","— масштаб. В доме круг стоит на центре всего дома (большое тай-цзи, оно главное), в спальне — на центре комнаты (малое тай-цзи, уточнение). Сектора строятся от оси дома, снятой у главной двери (192°). Активации — от центра того пространства, где активируешь.":"— the scale. For the house the circle sits on the centre of the whole house (the big tai chi, the main one); for the bedroom, on the centre of the room (the small tai chi, a refinement). Sectors are built from the house axis taken at the main door (192°). Activations are measured from the centre of the space where you activate.","— стихия и животное каждой горы, где она проходит по стенам.":"— the element and animal of each mountain, and where it runs along the walls."};
+function T(s){return LANG==='en'&&Object.prototype.hasOwnProperty.call(LUO_EN,s)?LUO_EN[s]:s}
+function i18nStatic(){document.documentElement.lang=LANG;document.title=T('Лопань дома');
+ const app=document.querySelector('.app');const w=document.createTreeWalker(app,NodeFilter.SHOW_TEXT);let n;
+ while(n=w.nextNode()){const t=n.nodeValue.trim();if(t&&LUO_EN[t]!=null&&LANG==='en')n.nodeValue=n.nodeValue.replace(t,LUO_EN[t])}
+ app.querySelectorAll('[aria-label]').forEach(e=>e.setAttribute('aria-label',T(e.getAttribute('aria-label'))));
+ document.querySelectorAll('[data-lang]').forEach(b=>{b.setAttribute('aria-pressed',String(b.dataset.lang===LANG));b.addEventListener('click',()=>{if(b.dataset.lang===LANG)return;
+  try{localStorage.setItem('luopan-lang',b.dataset.lang)}catch(e){}try{history.replaceState(null,'','#'+b.dataset.lang)}catch(e){location.hash=b.dataset.lang}location.reload()})})}
+</script>
+<script>
+/* ===== Feng shui engine (pure functions, no DOM) ===== */
+const ENG=(function(){
+const BR='子丑寅卯辰巳午未申酉戌亥', STEMS='甲乙丙丁戊己庚辛壬癸';
+const LON=-6.24889; // Dublin
+const LMT_MIN=LON*4; // minutes vs UTC (−24.9956)
+// --- Sun (Meeus low precision), validated approach from the QMDJ engine ---
+function jd(ms){return ms/864e5+2440587.5}
+function sunLon(ms){const T=(jd(ms)-2451545)/36525;const r=Math.PI/180;
+ const L0=280.46646+36000.76983*T+0.0003032*T*T;const M=357.52911+35999.05029*T-0.0001537*T*T;
+ const C=(1.914602-0.004817*T-0.000014*T*T)*Math.sin(M*r)+(0.019993-0.000101*T)*Math.sin(2*M*r)+0.000289*Math.sin(3*M*r);
+ const Om=125.04-1934.136*T;return (((L0+C-0.00569-0.00478*Math.sin(Om*r))%360)+360)%360}
+function termTime(year,lon){ // UTC ms when apparent sun longitude = lon, searched around expected date
+ const approx=Date.UTC(year,2,20)+((lon-0+360)%360)/360*365.2422*864e5; let a=approx-20*864e5,b=approx+20*864e5;
+ const f=t=>{let d=sunLon(t)-lon;d=((d+540)%360)-180;return d};
+ for(let i=0;i<60;i++){const m=(a+b)/2;if(f(a)*f(m)<=0)b=m;else a=m}return (a+b)/2}
+const JIE=[[285,1],[315,2],[345,3],[15,4],[45,5],[75,6],[105,7],[135,8],[165,9],[195,10],[225,11],[255,0]]; // lon -> month branch
+const cache={};
+function jieList(year){ // all 12 jie of a Gregorian year (+ neighbours), sorted
+ if(cache[year])return cache[year];const out=[];
+ for(const y of [year-1,year,year+1])for(const [lon,b] of JIE){let t=termTime(y,lon);out.push({t,b,lon})}
+ out.sort((p,q)=>p.t-q.t);
+ const ded=[];out.forEach(o=>{if(!ded.length||Math.abs(ded[ded.length-1].t-o.t)>5*864e5)ded.push(o)});return cache[year]=ded}
+function monthAt(ms){const y=new Date(ms).getUTCFullYear();const L=jieList(y);let cur=null;for(const j of L){if(j.t<=ms)cur=j;else break}return cur}
+function solarYear(ms){const y=new Date(ms).getUTCFullYear();const lc=jieList(y).find(j=>j.lon===315&&new Date(j.t).getUTCFullYear()===y).t;return ms>=lc?y:y-1}
+function info(ms){const Y=solarYear(ms);const mj=monthAt(ms);const yb=((Y-4)%12+12)%12;const mb=mj.b;const m=(mb-2+12)%12;
+ return {Y,yb,mb,m,jieT:mj.t,ys:yearStar(Y),ms:monthStar(yb,m)}}
+const yearStar=Y=>(((1-(Y-2025))%9)+9)%9+1;
+function monthStar(yb,m){const s=[0,6,3,9].includes(yb)?8:[4,10,1,7].includes(yb)?5:2;return (((s-1-m)%9)+9)%9+1}
+// --- day pillar: anchor 2000-01-01 = 戊午 (index 54); civil date (Dublin) ---
+function dayIdx(y,mo,d){return ((Math.round((Date.UTC(y,mo-1,d)-Date.UTC(2000,0,1))/864e5)+54)%60+60)%60}
+// --- flying stars ---
+const LUO=['C','NW','W','NE','S','N','SW','E','SE'];
+const fly=(c,fwd=true)=>{const g={};LUO.forEach((p,i)=>g[p]=((((c-1+(fwd?i:-i))%9)+9)%9)+1);return g};
+const PALNUM={N:1,SW:2,E:3,SE:4,C:5,NW:6,W:7,NE:8,S:9};const NUMPAL={1:'N',2:'SW',3:'E',4:'SE',5:'C',6:'NW',7:'W',8:'NE',9:'S'};
+const POL={N:'+--',E:'+--',S:'+--',W:'+--',NE:'-++',SE:'-++',SW:'-++',NW:'-++'};
+const OPP={N:'S',S:'N',E:'W',W:'E',NE:'SW',SW:'NE',SE:'NW',NW:'SE'};
+function natal(period,facingPal,idx){ // idx 1..3 mountain within palace
+ const base=fly(period);const sit=OPP[facingPal];
+ const dir=(star,ownPal)=>{const p=star===5?ownPal:NUMPAL[star];return POL[p][idx-1]==='+'};
+ const ms=base[sit],ws=base[facingPal];
+ return {base,mtn:fly(ms,dir(ms,sit)),wat:fly(ws,dir(ws,facingPal))}}
+// --- afflictions ---
+const threeK=b=>({0:[5,6,7],1:[2,3,4],2:[11,0,1],3:[8,9,10]})[b%4];
+function afflictions(yb,mb){const a={};const add=(b,t)=>{(a[b]=a[b]||[]).push(t)};
+ add(yb,'TS');add((yb+6)%12,'SP');threeK(yb).forEach(b=>add(b,'3K'));add((mb+6)%12,'MP');threeK(mb).forEach(b=>add(b,'M3K'));return a}
+// --- symbolic stars (rules from verified tables) ---
+const R={
+ peach:b=>[9,3,0,6][[0,1,2,3].find(k=>[[8,0,4],[2,6,10],[11,3,7],[5,9,1]][k].includes(b))],
+ horse:b=>[2,8,5,11][[0,1,2,3].find(k=>[[8,0,4],[2,6,10],[11,3,7],[5,9,1]][k].includes(b))],
+ sha:b=>threeK(b),
+ luan:b=>((3-b)%12+12)%12,
+ lonelyM:b=>({11:2,0:2,1:2,2:5,3:5,4:5,5:8,6:8,7:8,8:11,9:11,10:11})[b],
+ lonelyF:b=>({11:10,0:10,1:10,2:1,3:1,4:1,5:4,6:4,7:4,8:7,9:7,10:7})[b],
+ noble:s=>({0:[1,7],4:[1,7],6:[1,7],1:[0,8],5:[0,8],2:[11,9],3:[11,9],7:[2,6],8:[3,5],9:[3,5]})[s],
+ academic:s=>[5,6,8,9,8,9,11,0,2,3][s],
+ peachSha:s=>[6,6,2,7,4,4,10,9,0,8][s],
+ lu:s=>[2,3,5,6,5,6,8,9,11,0][s]
+};
+// --- ba zhai ---
+const BZT={1:['SE','E','S','N','W','NE','NW','SW'],2:['NE','W','NW','SW','E','SE','S','N'],3:['S','N','SE','E','SW','NW','NE','W'],4:['N','S','E','SE','NW','SW','W','NE'],
+ 6:['W','NE','SW','NW','SE','E','N','S'],7:['NW','SW','NE','W','N','S','SE','E'],8:['SW','NW','W','NE','S','N','E','SE'],9:['E','SE','N','S','NE','W','SW','NW']};
+const BZN=[T('Шэн Ци'),T('Тянь И'),T('Янь Нянь'),T('Фу Вэй'),T('Хо Хай'),T('У Гуй'),T('Лю Ша'),T('Цзюэ Мин')];
+function baZhai(g){const o={};BZT[g].forEach((p,i)=>o[p]=BZN[i]);return o}
+// --- clock & hours (LMT by pure longitude; Irish summer time) ---
+function lastSunday(y,m){const d=new Date(Date.UTC(y,m+1,0));return Date.UTC(y,m,d.getUTCDate()-d.getUTCDay(),1)}
+const isIST=ms=>{const y=new Date(ms).getUTCFullYear();return ms>=lastSunday(y,2)&&ms<lastSunday(y,9)};
+function hourWindow(y,mo,d,b){ // shichen b on civil date -> [startUTCms,endUTCms]
+ const startLMTmin=b===0?-60:(2*b-1)*60; const s=Date.UTC(y,mo-1,d)+(startLMTmin-LMT_MIN)*6e4; return [s,s+120*6e4]}
+function clock(ms){const off=isIST(ms)?60:0;const t=new Date(ms+off*6e4);return String(t.getUTCHours()).padStart(2,'0')+':'+String(t.getUTCMinutes()).padStart(2,'0')}
+function hourLabel(y,mo,d,b){const [s,e]=hourWindow(y,mo,d,b);return clock(Math.floor(s/6e4)*6e4)+'–'+clock(Math.floor(e/6e4)*6e4-6e4)}
+const LIUHE={0:1,1:0,2:11,11:2,3:10,10:3,4:9,9:4,5:8,8:5,6:7,7:6};
+const SANHE=b=>[[8,0,4],[2,6,10],[11,3,7],[5,9,1]].find(g=>g.includes(b));
+const OFFICERS=['建','除','满','平','定','执','破','危','成','收','开','闭'];
+const OFFRU=[T('Установление'),T('Устранение'),T('Полнота'),T('Равновесие'),T('Стабильность'),T('Удержание'),T('Разрушение'),T('Опасность'),T('Успех'),T('Сбор'),T('Открытие'),T('Закрытие')];
+// four separations / four extinctions + jie days in Dublin civil dates
+function specialDays(y){const set={};const add=(ms,t)=>{const k=civil(ms);(set[k]=set[k]||[]).push(t)};
+ for(const yy of [y-1,y,y+1]){[0,90,180,270].forEach(l=>{const t=termTime(yy,l);add(t-864e5,'4L')});[315,45,135,225].forEach(l=>{const t=termTime(yy,l);add(t-864e5,'4J')});
+  JIE.forEach(([l])=>add(termTime(yy,l),'JIE'))}return set}
+function civil(ms){const off=isIST(ms)?36e5:0;const t=new Date(ms+off);return t.getUTCFullYear()+'-'+String(t.getUTCMonth()+1).padStart(2,'0')+'-'+String(t.getUTCDate()).padStart(2,'0')}
+// activation search
+function activations(o){ // o:{target, palace, person:{yb,db}, from:[y,m,d], days, chart:{year,month}(fn), exclude25:true}
+ const out=[];const sp={};const [fy,fm,fd]=o.from;const start=Date.UTC(fy,fm-1,fd);
+ for(let i=0;i<o.days;i++){const dms=start+i*864e5;const dt=new Date(dms);const y=dt.getUTCFullYear(),mo=dt.getUTCMonth()+1,d=dt.getUTCDate();
+  const di=dayIdx(y,mo,d);if(di%12!==o.target)continue;
+  if(!sp[y])Object.assign(sp,{[y]:specialDays(y)});const key=civil(dms+12*36e5);const special=(sp[y][key]||[]);
+  const noon=dms+12*36e5;const inf=info(noon);const reasons=[];
+  if(special.length)reasons.push(special.includes('JIE')?T('смена солнечного месяца'):special.includes('4L')?T('день Четырёх разделений'):T('день Четырёх исчезновений'));
+  if((o.target+6)%12===inf.yb)reasons.push(T('столкновение с годом'));
+  if((o.target+6)%12===inf.mb)reasons.push(T('разрушитель месяца'));
+  if(o.person.some(b=>(o.target+6)%12===b))reasons.push(T('столкновение с вашей ветвью'));
+  const af=afflictions(inf.yb,inf.mb)[o.target]||[];if(af.length)reasons.push(T('помеха года/месяца на горе'));
+  const yS=fly(inf.ys)[o.palace],mS=fly(inf.ms)[o.palace];if(o.exclude25&&([2,5].includes(yS)||[2,5].includes(mS)))reasons.push(T('звезда 2 или 5 в секторе'));
+  const off=((o.target-inf.mb)%12+12)%12;
+  // hours
+  const cand=[o.target,LIUHE[o.target],...SANHE(o.target).filter(b=>b!==o.target)];
+  const hours=[...new Set(cand)].filter(h=>h!==0).filter(h=>![o.target,inf.yb,inf.mb,...o.person].some(b=>(b+6)%12===h)).sort((a,b)=>a-b)
+   .map(h=>({b:h,label:hourLabel(y,mo,d,h),why:h===o.target?T('та же ветвь'):LIUHE[o.target]===h?T('шесть союзов'):T('тройственный союз')}));
+  out.push({date:[y,mo,d],key:`${y}-${String(mo).padStart(2,'0')}-${String(d).padStart(2,'0')}`,pillar:STEMS[di%10]+BR[di%12],officer:off,ok:!reasons.length&&hours.length>0,reasons,hours,yS,mS})}
+ return out}
+return {BR,STEMS,sunLon,termTime,jieList,monthAt,solarYear,info,yearStar,monthStar,dayIdx,fly,natal,afflictions,threeK,R,baZhai,hourLabel,hourWindow,isIST,activations,OFFICERS,OFFRU,LIUHE,SANHE,civil,specialDays};
+})();
+if(typeof module!=='undefined')module.exports=ENG;
+
+</script>
+<script>
+(function(){
+i18nStatic();
+const E=ENG, BR=E.BR, STEMS=E.STEMS;
+const AXIS=12;
+const ANIMAL=[T('Крыса'),T('Бык'),T('Тигр'),T('Кролик'),T('Дракон'),T('Змея'),T('Лошадь'),T('Коза'),T('Обезьяна'),T('Петух'),T('Собака'),T('Свинья')];
+const EL={water:T('Вода'),wood:T('Дерево'),fire:T('Огонь'),earth:T('Земля'),metal:T('Металл')};
+const ELBOOST={water:T('вода, аквариум, синий и чёрный цвет, волнистые формы'),wood:T('живые растения, зелёный цвет, вертикальные формы'),fire:T('свет, лампы, красный цвет, треугольные формы'),earth:T('керамика, камни, жёлтый и терракотовый, квадратные формы'),metal:T('металл, латунь, белый и металлик, круглые формы')};
+const MT=[['N1','壬',T('Жэнь'),T('Ян Вода'),'water'],['N2','子',T('Цзы'),T('Крыса'),'water'],['N3','癸',T('Гуй'),T('Инь Вода'),'water'],
+ ['NE1','丑',T('Чоу'),T('Бык'),'earth'],['NE2','艮',T('Гэнь'),T('триграмма Гора'),'earth'],['NE3','寅',T('Инь'),T('Тигр'),'wood'],
+ ['E1','甲',T('Цзя'),T('Ян Дерево'),'wood'],['E2','卯',T('Мао'),T('Кролик'),'wood'],['E3','乙',T('И'),T('Инь Дерево'),'wood'],
+ ['SE1','辰',T('Чэнь'),T('Дракон'),'earth'],['SE2','巽',T('Сюнь'),T('триграмма Ветер'),'wood'],['SE3','巳',T('Сы'),T('Змея'),'fire'],
+ ['S1','丙',T('Бин'),T('Ян Огонь'),'fire'],['S2','午',T('У'),T('Лошадь'),'fire'],['S3','丁',T('Дин'),T('Инь Огонь'),'fire'],
+ ['SW1','未',T('Вэй'),T('Коза'),'earth'],['SW2','坤',T('Кунь'),T('триграмма Земля'),'earth'],['SW3','申',T('Шэнь'),T('Обезьяна'),'metal'],
+ ['W1','庚',T('Гэн'),T('Ян Металл'),'metal'],['W2','酉',T('Ю'),T('Петух'),'metal'],['W3','辛',T('Синь'),T('Инь Металл'),'metal'],
+ ['NW1','戌',T('Сюй'),T('Собака'),'earth'],['NW2','乾',T('Цянь'),T('триграмма Небо'),'metal'],['NW3','亥',T('Хай'),T('Свинья'),'water']]
+ .map((m,i)=>({code:m[0],zh:m[1],py:m[2],ru:m[3],el:m[4],start:(337.5+15*i)%360,pal:m[0].replace(/\d/,'')}));
+const byZh={};MT.forEach(m=>byZh[m.zh]=m);const byCode=c=>MT.find(m=>m.code===c);
+const PAL=['N','NE','E','SE','S','SW','W','NW'];
+const PRU={N:T('Север'),NE:T('Северо-восток'),E:T('Восток'),SE:T('Юго-восток'),S:T('Юг'),SW:T('Юго-запад'),W:T('Запад'),NW:T('Северо-запад'),C:T('Центр')};
+const PSH={N:T('С'),NE:T('СВ'),E:T('В'),SE:T('ЮВ'),S:(LANG==='en'?'S':'Ю'),SW:T('ЮЗ'),W:T('З'),NW:T('СЗ'),C:T('Ц')};
+const cr=c=>PSH[c.replace(/\d/,'')]+'\u2009'+c.replace(/\D/g,'');
+const MON=[T('янв'),T('фев'),T('мар'),T('апр'),T('мая'),T('июн'),T('июл'),T('авг'),T('сен'),T('окт'),T('ноя'),T('дек')];const MONS=[T('янв'),T('фев'),T('мар'),T('апр'),T('май'),T('июн'),T('июл'),T('авг'),T('сен'),T('окт'),T('ноя'),T('дек')];
+const WD=[T('вс'),T('пн'),T('вт'),T('ср'),T('чт'),T('пт'),T('сб')];
+
+// ----- house chart: period 8, facing S3 (192°) -----
+const NAT=E.natal(8,'S',3);const FS={};['N','NE','E','SE','S','SW','W','NW','C'].forEach(p=>FS[p]=[NAT.base[p],NAT.mtn[p],NAT.wat[p]]);
+const COMBO={
+ NW:{q:'b',h:T('Самая тяжёлая пара'),t:T('Пять Жёлтых и Две Чёрных: большие неудачи, опасные болезни (особенно ЖКТ), травмы, развод или вдовство. По Титовой: «не спите в этой комнате и в этом секторе комнаты, не используйте комнату с этой комбинацией на двери». Нельзя повторять её в малом тай-цзи.')},
+ E:{q:'b',h:T('Бедствия и болезни'),t:T('Две Чёрных и Пять Жёлтых: катастрофы, разорение, аварии, серьёзные болезни, развод. Не спать, не ставить дверь, не активировать. Положительная сторона («огромное богатство») проявляется только в 2 и 5 периодах.')},
+ N:{q:'w',h:T('Радость и известность, но риск огня'),t:T('Развитие карьеры и бизнеса, новые идеи, известность, удача в деньгах, много удовольствий. Минусы: соблазны и сплетни, опасность пожара, сердце и кровь, кожа, органы дыхания. Горная 9 — текущая звезда 9 периода: место хорошо для сна, отдыха, здоровья.')},
+ NE:{q:'g',h:T('Деньги 9 периода'),t:T('Карьера и бизнес, новые идеи, шанс найти хорошую работу или получить повышение, ясный ум. Минусы: сплетни, охлаждение в браке, искушения, интриги. Водная 9 — текущая звезда богатства: её активируют движением, светом, дверью или окном.')},
+ W:{q:'g',h:T('Ум, карьера, власть'),t:T('Ясные мысли, рассудительность, хорошая память, удача на экзаменах, благосклонность начальства, рост карьеры. Власть и умение руководить, богатство.')},
+ SW:{q:'g',h:T('Учёба и карьера'),t:T('Ясная голова, прекрасная память, быстрая учёба, рост карьеры, успехи на экзаменах, высокие достижения, богатство через обучение. Минусы: головные боли, органы дыхания.')},
+ S:{q:'g',h:T('Большое процветание'),t:T('Накопления любого рода: зарплата, сбережения, собственность, расширение дела. Всё — только через постоянный труд. Минус: медленное продвижение, застой. В 9 периоде восьмёрка уходящая, но ещё помогает.')},
+ SE:{q:'b',h:T('Комбинация скандалов'),t:T('Эмоции, ругань, крики и слёзы, ссоры до драки. Ветреность, большие импульсивные траты. Плюсы: ум, богатство за счёт учёбы, романтические перспективы. Минусы: обман, хищения, скандалы в семье.')},
+ C:{q:'w',h:T('Эмоции и творчество'),t:T('Скандальная и эмоциональная комбинация, случайные увлечения, траты на удовольствия. Плюсы: творчество, денежный успех.')}
+};
+const RECS={NW:[T('Металл: латунь, медь, бронза, тяжёлые металлические вещи'),T('Ничего красного, свечей, керамики, камней и кристаллов'),T('Не делать здесь ремонт и не шуметь')],
+ E:[T('Металл на подоконник и у стены'),T('Без красного и без земли (керамика, камни)'),T('Не активировать, не ставить сюда кровать')],
+ N:[T('Хорошо для сна и отдыха'),T('Поменьше открытого огня и свечей (9-7 — огонь)'),T('Немного земли (керамика) гасит избыток огня')],
+ NE:[T('Активировать светом, движением, живыми растениями'),T('Рабочее место или вход сюда — к деньгам'),T('Без лишнего металла (7 усиливается)')],
+ W:[T('Рабочее место, переговоры, учёба'),T('Металл и вода поддерживают'),T('Держать дверь свободной и светлой')],
+ SW:[T('Рабочее место, учёба, книги'),T('Металл и вода поддерживают'),T('Хорошее место для сна')],
+ S:[T('Вход светлый, чистый, свободный'),T('Керамика и земля поддерживают 8'),T('Не загромождать')],
+ SE:[T('Мягкий красный цвет или тёплый свет гасит ссоры (3)'),T('Деньги и документы сюда не класть'),T('Без лишних растений')],
+ C:[T('Мягкий тёплый свет успокаивает 3-4'),T('Центр не загромождать'),T('Тише по огню: кухня в центре дома — это огонь в сердце дома')]};
+const STAR={1:[T('Белая единица'),T('Вода'),T('карьера, учёба, новые возможности, деньги ума. В 9 периоде — ближайшая будущая звезда, сильная'),'g'],
+ 2:[T('Чёрная двойка'),T('Земля'),T('болезни (особенно ЖКТ), слабость, проблемы у женщин. Опасна в спальне. Лечится металлом'),'b'],
+ 3:[T('Нефритовая тройка'),T('Дерево'),T('ссоры, суды, сплетни, кражи. Гасится мягким огнём: красный, тёплый свет'),'b'],
+ 4:[T('Зелёная четвёрка'),T('Дерево'),T('учёба, творчество, писательство, романтика'),'g'],
+ 5:[T('Жёлтая пятёрка'),T('Земля'),T('самая опасная: беды, болезни, потери. Металл, тишина, никакого ремонта'),'b'],
+ 6:[T('Белая шестёрка'),T('Металл'),T('власть, авторитет, помощь начальства, дисциплина'),'g'],
+ 7:[T('Красная семёрка'),T('Металл'),T('потери, кражи, обман, порезы. Гасится водой'),'b'],
+ 8:[T('Белая восьмёрка'),T('Земля'),T('богатство, недвижимость. В 9 периоде уходящая, но ещё хорошая'),'g'],
+ 9:[T('Пурпурная девятка'),T('Огонь'),T('текущая звезда периода: радость, праздники, известность, рост. Усиливает всё рядом'),'g']};
+const BZTXT={[T('Шэн Ци')]:['g',T('лучшее направление: деньги, успех, рост, удача в делах')],[T('Тянь И')]:['g',T('здоровье, исцеление, помощь врачей и наставников')],[T('Янь Нянь')]:['g',T('отношения, брак, долголетие, гармония в паре')],[T('Фу Вэй')]:['g',T('стабильность, личное развитие, медитация, ясность')],
+ [T('Хо Хай')]:['b',T('мелкие неудачи, препятствия, раздражение')],[T('У Гуй')]:['b',T('«пять духов»: пожары, кражи, ссоры, интриги')],[T('Лю Ша')]:['b',T('«шесть убийств»: скандалы, суды, проблемы в любви')],[T('Цзюэ Мин')]:['b',T('«полная потеря»: тяжёлые болезни, банкротство — худшее')]};
+
+// ----- people -----
+const PEOPLE={M:{name:T('Партнёр А'),gua:8,yb:6,db:6,ds:4,female:true},P:{name:T('Партнёр Б'),gua:2,yb:8,db:9,ds:3,female:false}};
+PEOPLE.M.bz=E.baZhai(8);PEOPLE.P.bz=E.baZhai(2);
+const SINFO={
+ noble:{ab:T('БЧ'),icon:'🧙',name:T('Благородный человек'),cn:'天乙贵人',q:'g',t:T('Главная звезда помощи. Притягивает покровителей, клиентов, поддержку в трудный момент, полезные знакомства. Её активируют перед переговорами, собеседованиями, важными просьбами.'),how:T('Посидеть или поработать в этом секторе в выбранный час, назначать важные встречи и звонки на это время.')},
+ academic:{ab:T('Ак'),icon:'📚',name:T('Звезда Академика'),cn:'文昌',q:'g',t:T('Учёба, экзамены, тексты, ясность ума, творческое письмо. Хорошо для блога, курсов, сдачи экзаменов, подготовки материалов.'),how:T('Поставить сюда рабочее место, книги или ноутбук; начинать учёбу и писать тексты в выбранный час.')},
+ peach:{ab:T('Пс'),icon:'🍑',name:T('Цветок персика'),cn:'咸池',q:'g',t:T('Обаяние, привлекательность, романтика, популярность. Классика считает его и от года, и от дня. Распространённая трактовка: от года — общая привлекательность и новые знакомства, от дня — близкие личные отношения.'),how:T('Свежие цветы в вазе на время активации; увядшие сразу убирать.')},
+ horse:{ab:T('Лш'),icon:'🐎',name:T('Путешествующая лошадь'),cn:'驿马',q:'g',t:T('Движение: поездки, переезды, смена работы, продвижение, ускорение дел. Активируют перед поездками и новыми проектами.'),how:T('Фигурка лошади, чемодан или вещи в дорогу в секторе; бронировать поездки и запускать проекты в выбранный час.')},
+ lu:{ab:T('Лу'),icon:'💰',name:T('Звезда дохода Лу'),cn:'禄神',q:'g',t:T('Стабильный доход, оплачиваемая работа, ресурсы, «свой паёк».'),how:T('Кошелёк, рабочие документы, касса или счета в секторе.')},
+ luan:{ab:T('Лн'),icon:'💞',name:T('Красный Луань'),cn:'红鸾',q:'g',t:T('Брак, помолвка, свадьба, радостные события в любви. Для пары — тепло и гармония.'),how:T('Парные предметы, совместное фото, розовые или красные цветы.')},
+ peachSha:{ab:T('ШП'),icon:'🥀',name:T('Ша цветения персика'),cn:'红艳',q:'b',t:T('«Грязный» персик: страстные, скандальные увлечения, измены, сплетни.'),how:T('Не активировать, особенно в паре.')},
+ lonely:{ab:T('Од'),icon:'☆',name:T('Звезда одиночества'),cn:'孤辰 / 寡宿',q:'b',t:T('Холод и дистанция в отношениях, изоляция. У мужчин считается 孤辰, у женщин 寡宿 (в таблице Skladchiki их подписи перепутаны).'),how:T('Не активировать, кровать сюда не ставить.')},
+ sha:{ab:T('Ша'),icon:'▲',name:T('Персональные ша'),cn:'三煞',q:'b',t:T('«Три убийства» вашей собственной ветви — то же правило, что у годовых Трёх убийств, только от ветви года или дня рождения. Этот сектор идёт против вашей энергии.'),how:T('Не активировать, не сидеть к нему спиной, не начинать здесь ремонт.')},
+ blade:{ab:T('Нж'),icon:'🗡',name:T('Ян Жэнь («Нож»)'),cn:'羊刃',q:'w',t:T('Резкость, травмы, соперничество. Есть в таблице Skladchiki.'),how:T('Не активировать.')}
+};
+function buildStars(){const L=[];const add=(who,b,k,by)=>L.push({id:'s'+L.length,who,b,zh:BR[b],k,by,...SINFO[k]});
+ const M=PEOPLE.M,P=PEOPLE.P,R=E.R;
+ R.noble(M.ds).forEach(b=>add('M',b,'noble',T('ствол дня 戊')));add('M',R.academic(M.ds),'academic',T('ствол дня 戊'));
+ add('M',R.peach(M.yb),'peach',T('год и день 午'));add('M',R.horse(M.yb),'horse',T('год и день 午'));add('M',R.lu(M.ds),'lu',T('ствол дня 戊'));
+ add('M',R.luan(M.yb),'luan',T('год 午'));add('M',R.peachSha(M.ds),'peachSha',T('ствол дня 戊'));add('M',R.lonelyF(M.yb),'lonely',T('год 午, женщина'));
+ R.sha(M.yb).forEach(b=>add('M',b,'sha',T('год и день 午')));add('M',6,'blade',T('ствол дня 戊'));
+ R.noble(P.ds).forEach(b=>add('P',b,'noble',T('ствол дня 丁')));add('P',R.academic(P.ds),'academic',T('ствол дня 丁'));
+ add('P',R.peach(P.yb),'peach',T('по году 申 (так считает infengi)'));add('P',R.peach(P.db),'peach',T('по дню 酉'));
+ add('P',R.horse(P.yb),'horse',T('по году 申 (так считает infengi)'));add('P',R.horse(P.db),'horse',T('по дню 酉'));
+ add('P',R.lu(P.ds),'lu',T('ствол дня 丁'));add('P',R.luan(P.yb),'luan',T('год 申'));add('P',R.peachSha(P.ds),'peachSha',T('ствол дня 丁'));
+ add('P',R.lonelyM(P.yb),'lonely',T('год 申, мужчина'));R.sha(P.yb).forEach(b=>add('P',b,'sha',T('по году 申')));R.sha(P.db).forEach(b=>add('P',b,'sha',T('по дню 酉')));
+ add('P',7,'blade',T('ствол дня 丁'));add('P',5,'blade',T('ствол дня 丁'));return L}
+const ST=buildStars();
+const AFF={TS:[T('Тай Суй'),T('Великий генерал года — ветвь года. Не тревожить: ремонт, сверление, шум; не сидеть к нему лицом в важных делах.')],
+ SP:[T('Суй По'),T('Разрушитель года — напротив Тай Суя. Ремонт и начинания в эту сторону ведут к потерям.')],
+ '3K':[T('Три убийства'),T('Три горы напротив «рамки» года. Не сидеть к ним спиной, не начинать здесь ремонт.')],
+ MP:[T('Разрушитель месяца'),T('Ветвь, противоположная ветви месяца: весь месяц гора ослаблена.')],
+ M3K:[T('Три убийства месяца'),T('То же правило, что у годовых, только по ветви месяца.')]};
+
+// ----- geometry -----
+const rad=d=>d*Math.PI/180;
+const vec=b=>{const t=rad(b-AXIS);return [Math.sin(t),-Math.cos(t)]};
+const bearing=(x,y)=>((Math.atan2(x,-y)*180/Math.PI)+AXIS+720)%360;
+const palOf=b=>PAL[Math.floor(((b-337.5+720)%360)/45)];
+const mtnOf=b=>MT[Math.floor(((b-337.5+720)%360)/15)];
+function rayHit(poly,b){const [dx,dy]=vec(b);let best={t:Infinity,e:-1};
+ for(let i=0;i<poly.length;i++){const [x1,y1]=poly[i],[x2,y2]=poly[(i+1)%poly.length];const ex=x2-x1,ey=y2-y1;const den=dx*ey-dy*ex;if(Math.abs(den)<1e-9)continue;
+  const t=(x1*ey-y1*ex)/den,u=(x1*dy-y1*dx)/den;if(t>1e-6&&u>=-1e-9&&u<=1+1e-9&&t<best.t)best={t,e:i,u}}
+ return {...best,x:dx*best.t,y:dy*best.t}}
+function inside(poly,x,y){let c=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const [xi,yi]=poly[i],[xj,yj]=poly[j];if(((yi>y)!==(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi))c=!c}return c}
+function centroid(P){let A=0,cx=0,cy=0;for(let i=0;i<P.length;i++){const [x0,y0]=P[i],[x1,y1]=P[(i+1)%P.length];const c=x0*y1-x1*y0;A+=c;cx+=(x0+x1)*c;cy+=(y0+y1)*c}A/=2;return [cx/(6*A),cy/(6*A)]}
+const ROOM={id:'room',K:1,HX:176,HY:164.5,poly:[[-176,-164.5],[176,-164.5],[176,164.5],[-176,164.5]],R1:262,R2:304};
+const HOUSE=(()=>{const SX=352/196,SY=329/164;const t=([x,y])=>[x*SX,y*SY];
+ const raw=[[108,118],[328,118],[328,612],[400,612],[400,930],[140,930],[140,622],[108,622]].map(t);
+ const [cx,cy]=centroid(raw);const tp=p=>{const [x,y]=t(p);return [x-cx,y-cy]};
+ const rooms=[['R1',T('Комната 1'),T('Комната 1'),[122,133,318,228],'9-7'],['R2',T('Спальня'),T('Спальня'),[122,228,318,392],'9-7'],['R3',T('Комната 3'),T('Комната 3'),[122,392,318,481],'9-7'],['K1',T('Кухня новой части'),T('Кухня (нов.)'),[122,481,318,612],'6-1'],
+  ['K2',T('Кухня старой части'),T('Кухня (стар.)'),[155,625,312,760],'6-1'],['B',T('Будущая ванная'),T('Ванная'),[312,625,385,760],'2-5'],['H',T('Узкая комната у входа'),T('У входа'),[155,767,228,915],'1-6'],['L',T('Комната с окном на улицу'),T('Фасадная'),[235,767,385,915],'3-4']]
+  .map(r=>{const [a,b]=tp([r[3][0],r[3][1]]),[c,d]=tp([r[3][2],r[3][3]]);return {id:r[0],name:r[1],short:r[2],x:a,y:b,w:c-a,h:d-b,her:r[4]}});
+ const drains=[['d1','gt',100,125],['d2','gt',334,125],['d3','dia',130,110],['d4','dia',347,110],['d5','bigt',335,255],['d6','dia',349,276],['d7','sew',70,452],['d8','sew',349,452],['d9','gt',92,626],['d10','gt',334,560]]
+  .map(d=>{const [x,y]=tp([d[2],d[3]]);return {id:d[0],kind:d[1],x,y}});
+ const poly=raw.map(([x,y])=>[x-cx,y-cy]);let R=0;poly.forEach(([x,y])=>R=Math.max(R,Math.hypot(x,y)));
+ const xs=poly.map(p=>p[0]),ys=poly.map(p=>p[1]);
+ return {id:'house',K:3.1,poly,rooms,drains,R1:R*1.04,R2:R*1.04+130,sewer:[tp([70,452]),tp([420,452])],opening:tp([294,617]),hobs:[tp([222,497]),tp([222,645])],door:tp([172,930]),bbox:[Math.min(...xs),Math.max(...xs),Math.min(...ys),Math.max(...ys)]}})();
+
+// ----- state -----
+const now=new Date();const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const state={scope:'room',layer:'st',who:'MP',method:'pie',her:'1',date:iso(now),sel:{type:'help'}};
+try{const s=JSON.parse(localStorage.getItem('luopan-v2')||'null');if(s){Object.assign(state,s);state.date=iso(now)}}catch(e){}
+const save=()=>{try{localStorage.setItem('luopan-v2',JSON.stringify(state))}catch(e){}};
+const ymd=()=>state.date.split('-').map(Number);
+const noonMs=()=>{const [y,m,d]=ymd();return Date.UTC(y,m-1,d,12)};
+const scene=()=>state.scope==='room'?ROOM:HOUSE;
+function palAt(x,y){const S=scene();if(S.id==='house'&&state.method==='grid'){const [x0,x1,y0,y1]=S.bbox;const c=Math.min(2,Math.max(0,Math.floor((x-x0)/(x1-x0)*3))),r=Math.min(2,Math.max(0,Math.floor((y-y0)/(y1-y0)*3)));return [['NW','N','NE'],['W','C','E'],['SW','S','SE']][r][c]}
+ if(Math.hypot(x,y)<(S.id==='house'?60:25))return 'C';return palOf(bearing(x,y))}
+
+// ----- activation cache -----
+const actCache={};
+function acts(b,who){const persons=[];who.split('').forEach(w=>{persons.push(PEOPLE[w].yb,PEOPLE[w].db)});const key=state.date+b+who;if(actCache[key])return actCache[key];
+ const m=byZh[BR[b]];const [y,mo,d]=ymd();const r=E.activations({target:b,palace:m.pal,person:persons,from:[y,mo,d],days:240,exclude25:true});
+ const GOOD=[1,2,4,5,8,10];r.forEach(x=>x.tier=x.ok?(GOOD.includes(x.officer)?1:2):0);return actCache[key]=r}
+const dateTxt=a=>{const dt=new Date(Date.UTC(...[a[0],a[1]-1,a[2]]));return `${a[2]} ${MON[a[1]-1]}${a[0]!==ymd()[0]?' '+a[0]:''}, ${WD[dt.getUTCDay()]}`};
+
+// ----- svg -----
+const svg=document.getElementById('svg');const NS='http://www.w3.org/2000/svg';
+function el(tag,a,p,txt){const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;(p||svg).appendChild(e);return e}
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const qcol=q=>css(q==='g'?'--good':q==='b'?'--bad':'--warn');
+function wedge(b1,b2,R){const p=b=>{const [dx,dy]=vec(b);return [dx*R,dy*R]};let d='M0 0';for(let b=b1;b<b2;b+=5)d+='L'+p(b);return d+'L'+p(b2)+'Z'}
+function arc(r1,r2,b1,b2){const p=(r,b)=>{const [dx,dy]=vec(b);return [dx*r,dy*r]};const a=p(r1,b1),b=p(r2,b1),c=p(r2,b2),d=p(r1,b2);return `M${a}L${b}A${r2} ${r2} 0 0 1 ${c}L${d}A${r1} ${r1} 0 0 0 ${a}Z`}
+function tap(e,sel,tip){e.classList.add('hit');e.setAttribute('tabindex','0');if(tip)el('title',{},e,tip);const go=ev=>{ev.stopPropagation();state.sel=sel;save();render();if(matchMedia('(max-width:880px)').matches)document.getElementById('card').scrollIntoView({behavior:'smooth',block:'start'})};e.addEventListener('click',go);e.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();go(ev)}});return e}
+
+function render(){
+ $('date').value=state.date;const S=scene(),K=S.K,inf=E.info(noonMs()),ys=E.fly(inf.ys),ms=E.fly(inf.ms),aff=E.afflictions(inf.yb,inf.mb);
+ document.querySelectorAll('[data-scope]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.scope===state.scope));
+ document.querySelectorAll('[data-layer]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.layer===state.layer));
+ $('who').hidden=state.layer!=='st';$('method').hidden=state.scope!=='house';$('her').hidden=state.scope!=='house';
+ const [y,mo,d]=ymd();const di=E.dayIdx(y,mo,d);
+ $('daychip').innerHTML=`<span class="han">${STEMS[di%10]}${BR[di%12]}</span> ${T("день ·")} <span class="han">${BR[inf.mb]}</span> ${T("месяц · годовая")} <b>${inf.ys}</b> ${T("· месячная")} <b>${inf.ms}</b>`;
+ const L=state.layer;const outer=S.R2+(L==='st'?210*K:L==='fs'?70*K:40*K);
+ svg.setAttribute('viewBox',`${-outer} ${-outer} ${2*outer} ${2*outer}`);svg.innerHTML='';
+ const defs=el('defs',{});const cp=el('clipPath',{id:'clip'},defs);el('polygon',{points:S.poly.join(' ')},cp);
+ el('polygon',{points:S.poly.join(' '),fill:css('--room')});
+ let g=el('g',{'clip-path':'url(#clip)'});
+ const gridMode=S.id==='house'&&state.method==='grid';
+ if(L==='mtn'||L==='st'){MT.forEach(m=>{const sel=state.sel.type==='mtn'&&state.sel.id===m.code;const has=ST.some(s=>s.zh===m.zh&&state.who.includes(s.who));
+   tap(el('path',{d:wedge(m.start,m.start+15,S.R1*1.6),fill:css('--'+m.el),'fill-opacity':sel?.34:(L==='mtn'?.13:(has?.1:.03))},g),{type:'mtn',id:m.code},`${m.zh} ${m.ru} · ${cr(m.code)}`)});}
+ else if(gridMode){const [x0,x1,y0,y1]=S.bbox,cw=(x1-x0)/3,ch=(y1-y0)/3;[['NW','N','NE'],['W','C','E'],['SW','S','SE']].forEach((row,r)=>row.forEach((p,c)=>{tap(el('rect',{x:x0+c*cw,y:y0+r*ch,width:cw,height:ch,fill:palFill(p,L),'fill-opacity':palOp(p,L),stroke:css('--muted'),'stroke-width':1.2*K,'stroke-dasharray':`${4*K} ${3*K}`},g),{type:'palace',id:p},PRU[p])}));}
+ else{PAL.forEach((p,i)=>{const b1=337.5+45*i;tap(el('path',{d:wedge(b1,b1+45,S.R1*1.6),fill:palFill(p,L),'fill-opacity':palOp(p,L)},g),{type:'palace',id:p},`${PRU[p]} · ${FS[p][1]}-${FS[p][2]}`)});}
+ if(!(gridMode&&L!=='mtn'&&L!=='st'))MT.forEach(m=>{const major=((m.start-22.5)%45+45)%45<0.01;if(!major&&L!=='mtn'&&L!=='st')return;const [dx,dy]=vec(m.start);
+  el('line',{x1:0,y1:0,x2:dx*S.R1,y2:dy*S.R1,stroke:css('--muted'),'stroke-width':(major?1:.5)*K,'stroke-dasharray':major?'':`${3*K} ${3*K}`,'stroke-opacity':.7,'pointer-events':'none'},g)});
+ if(S.id==='room')drawRoomFurniture(g,S);else drawHouseRooms(g,S);
+ // palace labels
+ if(L==='fs'||L.startsWith('bz')){const pos=palaceLabelPositions(S);const parent=S.id==='house'?el('g',{}):g;const k=S.id==='house'?K*.8:K;
+  Object.entries(pos).forEach(([p,[x,y]])=>{
+   if(L==='fs'){const f=FS[p];const gg=el('g',{},parent);
+    el('text',{x,y:y+4*k,'text-anchor':'middle','font-family':'IBM Plex Mono,monospace','font-size':(p==='C'?20:26)*k,'font-weight':500,fill:css('--ink')},gg,`${f[1]} ${f[2]}`);
+    pill(gg,x-24*k,y+20*k,`${T("год")} ${ys[p]}`,STAR[ys[p]][3],k);pill(gg,x+24*k,y+20*k,`${T("мес")} ${ms[p]}`,STAR[ms[p]][3],k);
+    tap(gg,{type:'palace',id:p},`${PRU[p]}${T(": горная")} ${f[1]}${T(", водная")} ${f[2]}${T("; год")} ${ys[p]}${T(", месяц")} ${ms[p]}`);
+   }else{const z=PEOPLE[L==='bzM'?'M':'P'].bz[p];if(!z)return;
+    el('text',{x,y,'text-anchor':'middle','font-size':14*k,'font-weight':600,fill:qcol(BZTXT[z][0]),'pointer-events':'none'},parent,z);
+    el('text',{x,y:y+15*k,'text-anchor':'middle','font-size':11*k,fill:css('--muted'),'pointer-events':'none'},parent,BZTXT[z][1].split(':')[0].split(',')[0])}});}
+ el('polygon',{points:S.poly.join(' '),fill:'none',stroke:css('--wall'),'stroke-width':(S.id==='room'?7:5)*K,'pointer-events':'none'});
+ if(S.id==='room')drawRoomOpenings(S);else drawHouseTop(S,K);
+ el('circle',{cx:0,cy:0,r:4*K,fill:css('--cinnabar'),'pointer-events':'none'});
+ // ring
+ MT.forEach(m=>{const sel=state.sel.type==='mtn'&&state.sel.id===m.code;
+  tap(el('path',{d:arc(S.R1,S.R2,m.start,m.start+15),fill:css('--'+m.el),'fill-opacity':sel?1:.82,stroke:sel?css('--ink'):css('--bg'),'stroke-width':(sel?2.5:1.5)*K}),{type:'mtn',id:m.code},`${m.zh} ${m.ru} · ${cr(m.code)} · ${EL[m.el]}`);
+  const [dx,dy]=vec(m.start+7.5),rr=(S.R1+S.R2)/2;
+  el('text',{x:dx*rr,y:dy*rr+7*K,'text-anchor':'middle','font-family':'Noto Serif SC,serif','font-size':19*K,'font-weight':600,fill:'#fff','pointer-events':'none'},null,m.zh);
+  const rc=S.R1-10*K;el('text',{x:dx*rc,y:dy*rc+3.5*K,'text-anchor':'middle','font-size':9.5*K,fill:css('--muted'),'pointer-events':'none'},null,cr(m.code))});
+ // affliction markers (fs layer)
+ if(L==='fs'){Object.entries(aff).forEach(([b,list])=>{const m=byZh[BR[b]];const [dx,dy]=vec(m.start+7.5);list.forEach((a,j)=>{const r=S.R2+(22+j*26)*K;const gg=el('g',{});
+   const txt=AFF[a][0].replace(T('Разрушитель месяца'),T('Разр. мес.')).replace(T('Три убийства месяца'),T('3 уб. мес.')).replace(T('Три убийства'),T('3 уб.'));
+   pill(gg,dx*r,dy*r,txt,'b',K,true);tap(gg,{type:'aff',id:a,b:+b},`${AFF[a][0]}: ${AFF[a][1]}`)})})}
+ // directions
+ PAL.forEach((p,i)=>{const b=i*45,[dx,dy]=vec(b),r=S.R2+(L==='st'?200:L==='fs'?58:24)*K;
+  el('text',{x:dx*r,y:dy*r+5*K,'text-anchor':'middle','font-size':14*K,'font-weight':600,fill:p==='N'||p==='S'?css('--cinnabar'):css('--ink'),'pointer-events':'none'},null,PSH[p])});
+ // symbolic star icons
+ if(L==='st'){MT.forEach(m=>{const list=ST.filter(s=>s.zh===m.zh&&state.who.includes(s.who));const [dx,dy]=vec(m.start+7.5);
+  list.forEach((s,j)=>{const r=S.R2+(28+j*35)*K,x=dx*r,y=dy*r;const col=css(s.who==='M'?'--maria':'--peter');const sel=state.sel.type==='star'&&state.sel.id===s.id;const gg=el('g',{});
+   el('circle',{cx:x,cy:y,r:(sel?18:16)*K,fill:s.q==='g'?css('--panel'):css('--bg'),stroke:col,'stroke-width':(sel?3.5:2.2)*K,'stroke-dasharray':s.q==='g'?'':`${3*K} ${2*K}`},gg);
+   el('text',{x,y:y+5.5*K,'text-anchor':'middle','font-size':16*K,fill:s.q==='b'?css('--bad'):css('--ink'),'pointer-events':'none',opacity:s.q==='g'?1:.85},gg,s.icon);
+   el('circle',{cx:x+12.5*K,cy:y-12.5*K,r:6.5*K,fill:col,'pointer-events':'none'},gg);
+   el('text',{x:x+12.5*K,y:y-9.9*K,'text-anchor':'middle','font-size':7.5*K,'font-weight':700,fill:'#fff','pointer-events':'none'},gg,s.who==='M'?T('А'):T('Б'));
+   tap(gg,{type:'star',id:s.id},`${s.name} — ${PEOPLE[s.who].name} · ${s.zh} ${cr(m.code)}`)})})}
+ renderLegend();renderCard(inf,ys,ms,aff);renderActs();
+}
+function pill(p,x,y,txt,q,k,small){const w=(txt.length*6.4+12)*k*(small?.95:1),h=17*k;
+ el('rect',{x:x-w/2,y:y-h/2,width:w,height:h,rx:h/2,fill:q==='g'?css('--good'):q==='b'?css('--bad'):css('--warn')},p);
+ el('text',{x,y:y+4*k,'text-anchor':'middle','font-size':11*k,'font-weight':600,fill:'#fff','pointer-events':'none'},p,txt)}
+function palFill(p,L){if(L==='fs')return qcol(COMBO[p].q);const z=PEOPLE[L==='bzM'?'M':'P'].bz[p];return z?qcol(BZTXT[z][0]):css('--muted')}
+function palOp(p,L){const sel=state.sel.type==='palace'&&state.sel.id===p;if(L==='fs')return sel?.34:.15;const z=PEOPLE[L==='bzM'?'M':'P'].bz[p];const R={[T('Шэн Ци')]:4,[T('Тянь И')]:3,[T('Янь Нянь')]:2,[T('Фу Вэй')]:1,[T('Хо Хай')]:1,[T('У Гуй')]:2,[T('Лю Ша')]:3,[T('Цзюэ Мин')]:4};return (z?.05+R[z]*.045:.04)+(sel?.15:0)}
+function palaceLabelPositions(S){const out={};
+ if(S.id==='house'&&state.method==='grid'){const [x0,x1,y0,y1]=S.bbox;const ch=(y1-y0)/3;[['NW','N','NE'],['W','C','E'],['SW','S','SE']].forEach((row,r)=>row.forEach((p,c)=>{out[p]=[c===0?x0-110*S.K:c===2?x1+110*S.K:(x0+x1)/2,y0+(r+.5)*ch]}));return out}
+ PAL.forEach((p,i)=>{const b=337.5+45*i+22.5;if(S.id==='house'){const [dx,dy]=vec(b);const h=rayHit(S.poly,b);const r=Math.min(S.R1-75*S.K,Math.max(S.R1*.6,h.t+75*S.K));out[p]=[dx*r,dy*r];return}const h=rayHit(S.poly,b);out[p]=[h.x*.6,h.y*.6]});
+ if(S.id==='room')out.C=[0,0];return out}
+function drawRoomFurniture(g,S){
+ tap(el('rect',{x:-S.HX+3,y:-S.HY+3,width:194,height:144,rx:6,fill:css('--ink'),'fill-opacity':.09,stroke:css('--ink'),'stroke-opacity':.5},g),{type:'bed'},T('Кровать 150 × 200, изголовье на запад'));
+ el('rect',{x:-S.HX+3,y:-S.HY+3,width:10,height:144,fill:css('--ink'),'fill-opacity':.5,'pointer-events':'none'},g);
+ el('text',{x:-S.HX+100,y:-S.HY+80,'text-anchor':'middle','font-size':12,fill:css('--muted'),'pointer-events':'none'},g,T('кровать'));
+ el('rect',{x:S.HX-60,y:-S.HY+190,width:57,height:2*S.HY-193,fill:css('--ink'),'fill-opacity':.05,stroke:css('--muted'),'stroke-dasharray':'4 3','stroke-width':.8,'pointer-events':'none'},g);
+ el('text',{x:S.HX-31,y:-S.HY+262,'text-anchor':'middle','font-size':11,fill:css('--muted'),transform:`rotate(-90 ${S.HX-31} ${-S.HY+262})`,'pointer-events':'none'},g,T('шкаф'));}
+function drawRoomOpenings(S){const HX=S.HX,HY=S.HY;
+ el('line',{x1:HX,y1:-HY+4,x2:HX,y2:-HY+188,stroke:css('--water'),'stroke-width':9,'pointer-events':'none'});el('line',{x1:HX,y1:-HY+4,x2:HX,y2:-HY+188,stroke:css('--room'),'stroke-width':3,'pointer-events':'none'});
+ el('text',{x:HX-12,y:-HY+96,'font-size':11,fill:css('--water'),transform:`rotate(90 ${HX-12} ${-HY+96})`,'text-anchor':'middle','pointer-events':'none'},null,T('окно'));
+ el('line',{x1:-HX,y1:-HY+168,x2:-HX,y2:-HY+258,stroke:css('--room'),'stroke-width':9,'pointer-events':'none'});
+ el('path',{d:`M${-HX} ${-HY+258}L${-HX+78} ${-HY+213}`,stroke:css('--muted'),'stroke-width':1.2,fill:'none','pointer-events':'none'});
+ el('path',{d:`M${-HX+78} ${-HY+213}A90 90 0 0 0 ${-HX} ${-HY+168}`,stroke:css('--muted'),'stroke-width':.8,'stroke-dasharray':'3 3',fill:'none','pointer-events':'none'});
+ el('text',{x:-HX+14,y:-HY+275,'font-size':11,fill:css('--muted'),'pointer-events':'none'},null,T('дверь в коридор'));}
+function drawHouseRooms(g,S){const K=S.K;S.rooms.forEach(r=>el('rect',{x:r.x,y:r.y,width:r.w,height:r.h,fill:'none',stroke:css('--ink'),'stroke-opacity':.45,'stroke-width':1.6*K,'pointer-events':'none'},g))}
+function drawHouseTop(S,K){
+ el('line',{x1:S.sewer[0][0],y1:S.sewer[0][1],x2:S.sewer[1][0],y2:S.sewer[1][1],stroke:css('--bad'),'stroke-width':2*K,'stroke-dasharray':`${8*K} ${5*K}`,'pointer-events':'none'});
+ S.rooms.forEach(r=>{const cx=r.x+r.w/2,cy=r.y+r.h/2;const gg=el('g',{});const sel=state.sel.type==='room'&&state.sel.id===r.id;const fs=(r.w<150?8.5:10.5)*K;const w=Math.min(r.w-6*K,r.short.length*fs*.62+14*K);
+  el('rect',{x:cx-w/2,y:cy-10*K,width:w,height:20*K,rx:10*K,fill:sel?css('--ink'):css('--panel'),stroke:css('--line'),'stroke-width':K},gg);
+  el('text',{x:cx,y:cy+fs*.37,'text-anchor':'middle','font-size':fs,'font-weight':600,fill:sel?css('--bg'):css('--ink')},gg,r.short);
+  if(state.her==='1')el('text',{x:cx,y:cy+26*K,'text-anchor':'middle','font-size':11*K,'font-weight':600,fill:css('--cinnabar'),'font-family':'IBM Plex Mono,monospace'},gg,T('у тебя ')+r.her);
+  tap(gg,{type:'room',id:r.id},r.name)});
+ S.drains.forEach(d=>{const gg=el('g',{});const sel=state.sel.type==='drain'&&state.sel.id===d.id;const s=(sel?10:7.5)*K;
+  if(d.kind==='gt')el('circle',{cx:d.x,cy:d.y,r:s,fill:css('--good'),stroke:css('--panel'),'stroke-width':K},gg);
+  else if(d.kind==='bigt')el('rect',{x:d.x-s,y:d.y-s,width:2*s,height:2*s,fill:css('--good'),stroke:css('--panel'),'stroke-width':K},gg);
+  else el('path',{d:`M${d.x} ${d.y-s*1.3}L${d.x+s*1.3} ${d.y}L${d.x} ${d.y+s*1.3}L${d.x-s*1.3} ${d.y}Z`,fill:css('--bad'),stroke:css('--panel'),'stroke-width':K},gg);
+  tap(gg,{type:'drain',id:d.id},T('Слив / водосток — нажми'))});
+ const [ox,oy]=S.opening;tap(el('rect',{x:ox-16*K,y:oy-6*K,width:32*K,height:12*K,fill:css('--warn')}),{type:'opening'},T('Проём между кухнями (август 2026)'));
+ S.hobs.forEach(([x,y],i)=>tap(el('rect',{x:x-9*K,y:y-9*K,width:18*K,height:18*K,rx:2*K,fill:css('--fire')}),{type:'hob',id:i},T('Плита')));
+ const [dx,dy]=S.door;tap(el('path',{d:`M${dx-16*K} ${dy+16*K}L${dx} ${dy}L${dx+16*K} ${dy+16*K}`,stroke:css('--cinnabar'),'stroke-width':4*K,fill:'none'}),{type:'door'},T('Главный вход, Юг 3 · 192°'));}
+
+function renderLegend(){const L=state.layer;let h='';
+ if(L==='st')h=T('<span><i style="background:var(--maria)"></i>А — Партнёр А</span><span><i style="background:var(--peter)"></i>Б — Партнёр Б</span><span>сплошной круг — добрая звезда, пунктир — опасная</span>');
+ else if(L==='fs')h=T('<span>крупные цифры — горная · водная звезда дома</span><span><i style="background:var(--good)"></i>«год», «мес» — звезда года и месяца на выбранную дату</span><span><i style="background:var(--bad)"></i>красные таблички у кольца — помехи года и месяца</span>');
+ else if(L==='mtn')h=Object.keys(EL).map(k=>`<span><i style="background:var(--${k})"></i>${EL[k]}</span>`).join('');
+ else h=T('<span><i style="background:var(--good)"></i>благоприятные сектора по Гуа</span><span><i style="background:var(--bad)"></i>неблагоприятные</span>');
+ if(state.scope==='house')h+=T('<span><i style="background:var(--good)"></i>водосток</span><span><i style="background:var(--bad)"></i>узел канализации, пунктир — главная линия</span><span><i style="background:var(--warn)"></i>проём</span><span><i style="background:var(--fire)"></i>плита</span>');
+ $('legend').innerHTML=h+T('<span>наведи или нажми на любой значок</span>')}
+
+// ----- cards -----
+function strip(fn,title){const cells=[];let t=noonMs();
+ for(let i=0;i<12;i++){const inf=E.info(t);const r=fn(inf);const dt=new Date(t);cells.push(`<div class="${r.q}${i===0?' now':''}" title="${r.tip||''}">${MONS[dt.getUTCMonth()]}<b>${r.n}</b></div>`);
+  const nj=E.jieList(dt.getUTCFullYear()).find(j=>j.t>inf.jieT+86400000);t=nj.t+2*864e5}
+ return `<span class="small">${title}</span><div class="strip">${cells.join('')}</div>`}
+function wallText(m){const S=ROOM;const a=rayHit(S.poly,m.start+0.01),b=rayHit(S.poly,m.start+14.99);const W=[T('тыльной'),T('правой (окно)'),T('передней'),T('левой (дверь)')];const pos=h=>h.e===0||h.e===2?h.x+S.HX:h.y+S.HY;
+ const from=e=>e===0||e===2?T('от левого угла'):T('от верхнего угла');
+ return a.e===b.e?`${T("На")} ${W[a.e]} ${T("стене:")} ${Math.round(Math.min(pos(a),pos(b)))}–${Math.round(Math.max(pos(a),pos(b)))} ${T("см")} ${from(a.e)}`:`${T("С")} ${W[a.e]} ${T("стены (")}${Math.round(pos(a))} ${T("см")} ${from(a.e)}${T(") через угол на")} ${W[b.e]} (${Math.round(pos(b))} ${T("см")} ${from(b.e)})`}
+function bzBlock(p){return ['M','P'].map(w=>{const z=PEOPLE[w].bz[p];if(!z)return '';const t=BZTXT[z];return `<li><span class="who-${w}">${PEOPLE[w].name}</span> — <b class="t${t[0]}">${z}</b>: ${t[1]}</li>`}).join('')}
+function datesBlock(b,who,label){const r=acts(b,who);const good=r.filter(x=>x.tier===1).slice(0,4);const ok2=r.filter(x=>x.tier===2).slice(0,2);const blocked=r.filter(x=>!x.ok).slice(0,1);
+ if(!good.length&&!ok2.length){const why=blocked.length?blocked[0].reasons.join(', '):'';return `<div class="dates"><b>${label}</b><p class="small">${T("В ближайшие 8 месяцев подходящих дней нет")}${why?': '+why:''}.</p></div>`}
+ const row=(x,weak)=>`<li><b>${dateTxt(x.date)}</b> · <span class="han">${x.pillar}</span> ${T("· день «")}${E.OFFRU[x.officer]}»${weak?T(' (слабее)'):''}<br><span class="mono">${x.hours.map(h=>`${h.label} <span class="han">${BR[h.b]}</span>`).join(' · ')}</span></li>`;
+ return `<div class="dates"><b>${label}</b><ul class="clean">${good.map(x=>row(x,false)).join('')}${good.length<2?ok2.map(x=>row(x,true)).join(''):''}</ul>
+ <details class="why"><summary>${T("Как выбраны дни и часы")}</summary><p class="small">${T("День — той же ветви, что и гора. Исключены дни: столкновение с годом и месяцем, столкновение с ветвями года и дня рождения, Тай Суй / Суй По / Три убийства года и месяца на этой горе, звёзды 2 и 5 года или месяца в секторе, дни смены солнечного месяца, Четырёх разделений и Четырёх исчезновений. Первыми идут дни с хорошими офицерами (Устранение, Полнота, Стабильность, Удержание, Успех, Открытие). Часы — та же ветвь, шесть союзов или тройственный союз, без столкновений с днём, месяцем, годом и вами. Время дублинское, с учётом летнего. Час Крысы не предлагается: он делится полуночью. Ци Мэнь здесь не учитывается — сверяй с infengi.")}</p></details></div>`}
+function renderCard(inf,ys,ms,aff){const s=state.sel;let h='';const c=$('card');
+ if(s.type==='help'){h=`<span class="eyebrow">${T("Как пользоваться")}</span><h3>${T("Лопань вашего дома")}</h3>
+  <ul class="recs"><li><b>${T("Спальня / Весь дом")}</b> ${T("— масштаб. В доме круг стоит на центре всего дома (большое тай-цзи, оно главное), в спальне — на центре комнаты (малое тай-цзи, уточнение). Сектора строятся от оси дома, снятой у главной двери (192°). Активации — от центра того пространства, где активируешь.")}</li>
+  <li><b>${T("Звёзды")}</b> ${T("— значки ваших символических звёзд на кольце: 🧙 благородный, 🐎 лошадь, 🍑 персик, 📚 академик, 💰 доход, 💞 Луань; опасные — 🥀 ▲ ☆ 🗡. Буква в кружке — чья звезда.")}</li>
+  <li><b>${T("Летящие")}</b> ${T("— звёзды дома в каждом секторе плюс звезда года и месяца на выбранную дату.")}</li>
+  <li><b>${T("24 горы")}</b> ${T("— стихия и животное каждой горы, где она проходит по стенам.")}</li>
+  <li><b>${T("Ба Чжай А / Б")}</b> ${T("— личные направления по Гуа.")}</li>
+  <li><b>${T("Дата")}</b> ${T("сверху меняет год, месяц и подбор дней активации.")}</li></ul><p class="small">${T("Нажми на любой значок, сектор или гору — здесь появится объяснение.")}</p>`}
+ else if(s.type==='palace'){const p=s.id,f=FS[p],co=COMBO[p];const yS=ys[p],mS=ms[p];
+  h=`<span class="eyebrow">${PRU[p]} · ${state.scope==='house'?T('весь дом'):T('спальня')}</span><h3>${co.h} · <span class="mono">${f[1]}-${f[2]}</span></h3>
+  <p><b>${T("Горная")} ${f[1]}</b> ${T("(левая цифра) отвечает за здоровье, людей и отношения и работает там, где спят и сидят.")} <b>${T("Водная")} ${f[2]}</b> ${T("(правая) отвечает за деньги и активность и работает там, где движение, двери, вода.")}</p>
+  <p>${co.t}</p>
+  <h4>${T("Сейчас")}</h4><ul class="clean"><li><span class="chip ${STAR[yS][3]}${T("\">год")} ${yS}</span> ${STAR[yS][0]} (${STAR[yS][1]}): ${STAR[yS][2]}.</li><li><span class="chip ${STAR[mS][3]}${T("\">мес")} ${mS}</span> ${STAR[mS][0]} (${STAR[mS][1]}): ${STAR[mS][2]}.</li></ul>
+  ${[2,5].includes(yS)||[2,5].includes(mS)?T('<p class="warnline">В этот период сюда пришла 2 или 5: сектор особенно чувствителен, нужен металл и покой.</p>'):''}
+  <h4>${T("Что делать")}</h4><ul class="recs">${RECS[p].map(x=>`<li>${x}</li>`).join('')}</ul>
+  ${p!=='C'?`<h4>${T("Ба Чжай")}</h4><ul class="clean">${bzBlock(p)}</ul>`:''}
+  ${state.scope==='house'?roomsIn(p):''}
+  ${strip(inf2=>{const n=E.fly(inf2.ms)[p];return {n,q:STAR[n][3],tip:STAR[n][0]}},T('Звезда месяца в этом секторе (зелёные — хорошие, красные — 2, 3, 5, 7)'))}`}
+ else if(s.type==='mtn'){const m=byCode(s.id),p=m.pal,b=BR.indexOf(m.zh);const stars=ST.filter(x=>x.zh===m.zh);const af=aff[b]||[];
+  h=`<span class="eyebrow">${T("Гора")} ${cr(m.code)} · ${m.start.toFixed(1)}°–${((m.start+15)%360).toFixed(1)}°</span><h3><span class="han big">${m.zh}</span> ${m.py} · ${m.ru}</h3>
+  ${state.scope==='room'?`<p class="mono small">${wallText(m)}</p>`:''}
+  <p><b>${T("Стихия:")} ${EL[m.el]}.</b> ${T("Усиливают её")} ${ELBOOST[m.el]}${T(". Гора лежит в секторе")} ${PRU[p]}${T(", где звёзды дома")} <b class="mono">${FS[p][1]}-${FS[p][2]}</b> — ${COMBO[p].h.toLowerCase()}.</p>
+  <h4>${T("Ба Чжай")}</h4><ul class="clean">${bzBlock(p)}</ul>
+  <h4>${T("Ваши звёзды на этой горе")}</h4>${stars.length?`<ul class="clean">${stars.map(x=>`<li>${x.icon} <span class="who-${x.who}">${PEOPLE[x.who].name}</span> — <b class="t${x.q}">${x.name}</b> <span class="small">(${x.by})</span></li>`).join('')}</ul>`:T('<p class="small">Личных звёзд здесь нет.</p>')}
+  ${af.length?`<h4>${T("Помехи сейчас")}</h4><ul class="clean">${af.map(a=>`<li><b class="tb">${AFF[a][0]}</b>: ${AFF[a][1]}</li>`).join('')}</ul>`:''}
+  ${b>=0&&stars.some(x=>x.q==='g')?datesBlock(b,[...new Set(stars.filter(x=>x.q==='g').map(x=>x.who))].join(''),T('Ближайшие дни активации')):''}
+  ${b>=0?strip(inf2=>{const a=E.afflictions(inf2.yb,inf2.mb)[b];return {n:a?'×':'✓',q:a?'b':'g',tip:a?a.map(x=>AFF[x][0]).join(', '):T('свободна')}},T('Свободна ли гора от помех года и месяца')):''}`}
+ else if(s.type==='star'){const x=ST.find(t=>t.id===s.id);const m=byZh[x.zh];const others=ST.filter(t=>t.zh===x.zh&&t.id!==x.id);const af=aff[x.b]||[];
+  const clashPerson=x.q==='g'&&[PEOPLE[x.who].yb,PEOPLE[x.who].db].some(b=>(b+6)%12===x.b);
+  h=`<span class="eyebrow who-${x.who}">${x.icon} ${PEOPLE[x.who].name} · ${x.by}</span><h3>${x.name} <span class="han small">${x.cn}</span></h3>
+  <p class="small">${T("Гора")} <span class="han">${m.zh}</span> ${cr(m.code)} (${m.ru}${T("), сектор")} ${PRU[m.pal]}${T(", звёзды дома")} <span class="mono">${FS[m.pal][1]}-${FS[m.pal][2]}</span>.</p>
+  ${state.scope==='room'?`<p class="mono small">${wallText(m)}</p>`:''}
+  <p>${x.t}</p><h4>${T("Как использовать")}</h4><p>${x.how}</p>
+  ${clashPerson?`<p class="warnline">${T("Гора")} ${x.zh} (${ANIMAL[x.b]}${T(") сталкивается с ветвью рождения:")} ${x.who==='P'?T('Партнёр Б'):T('Партнёр А')} — ${ANIMAL[[PEOPLE[x.who].yb,PEOPLE[x.who].db].find(b=>(b+6)%12===x.b)]}${T(". Поэтому каждый день этой ветви конфликтует с")} ${x.who==='P'?T('ним'):T('ней')}${T(", и подходящих дней нет. infengi в таких случаях пишет «не подходит для:")} ${ANIMAL[(x.b+6)%12]}».${x.k==='horse'?T(' Лучше активировать лошадь по другой ветви (亥).'):''}</p>`:''}
+  ${others.length?`<h4>${T("На этой же горе")}</h4><ul class="clean">${others.map(t=>`<li>${t.icon} <span class="who-${t.who}">${PEOPLE[t.who].name}</span> — <b class="t${t.q}">${t.name}</b></li>`).join('')}</ul>`:''}
+  ${af.length?`<h4>${T("Помехи сейчас")}</h4><ul class="clean">${af.map(a=>`<li><b class="tb">${AFF[a][0]}</b>: ${AFF[a][1]}</li>`).join('')}</ul>`:''}
+  ${x.q==='g'?datesBlock(x.b,x.who,T('Ближайшие дни и часы активации')):''}`}
+ else if(s.type==='aff'){const a=AFF[s.id],m=byZh[BR[s.b]];h=`<span class="eyebrow">${T("Помеха · гора")} ${m.zh} ${cr(m.code)}</span><h3>${a[0]}</h3><p>${a[1]}</p>
+  <p class="small">${T("Сейчас действует на гору")} <span class="han">${m.zh}</span> (${m.ru}${T("). Меняется с солнечным годом (4 февраля) или месяцем.")}</p>`}
+ else if(s.type==='bed'){const pc='NW';h=`<span class="eyebrow">${T("Кровать 150 × 200 · изголовье у западной стены")}</span><h3>${T("Северо-запад ·")} <span class="mono">5-2</span></h3>
+  <p>${T("Середина кровати стоит на горе 亥 (СЗ3), изголовье — на 乾 (СЗ2), ноги уходят в Север и Северо-восток.")}</p>
+  <h4>${T("Направление сна — отличное")}</h4><ul class="clean"><li><span class="who-M">${T("Партнёр А")}</span> — <b class="tg">${T("Янь Нянь")}</b>${T(": отношения, гармония в паре.")}</li><li><span class="who-P">${T("Партнёр Б")}</span> — <b class="tg">${T("Тянь И")}</b>${T(": здоровье.")}</li></ul>
+  <h4>${T("Место — тяжёлое по летящим звёздам")}</h4><p>${COMBO.NW.t}</p><p>${T("Сейчас здесь годовая")} <b>${ys.NW}</b> ${T("и месячная")} <b>${ms.NW}</b>.</p>
+  <h4>${T("Что делать")}</h4><ul class="recs">${RECS.NW.map(x=>`<li>${x}</li>`).join('')}</ul>
+  ${strip(inf2=>{const n=E.fly(inf2.ms).NW,y=E.fly(inf2.ys).NW;const bad=[2,5].includes(n)||[2,5].includes(y);return {n:`${y}·${n}`,q:bad?'b':'g',tip:T('год·месяц')}},T('Год · месяц в СЗ (красное — пришла 2 или 5)'))}`}
+ else if(s.type==='room'){const r=HOUSE.rooms.find(x=>x.id===s.id);const cov=coverage(r);const top=cov[0][0];const f=FS[top];const ok=r.her===`${f[1]}-${f[2]}`;
+  h=`<span class="eyebrow">${T("Комната ·")} ${state.method==='pie'?T('лучи 45° от центра дома'):T('сетка 3×3')}</span><h3>${r.name}</h3>
+  <h4>${T("В каких секторах лежит")}</h4><ul class="clean">${cov.slice(0,4).map(([p,v])=>`<li><b>${PRU[p]}</b> — ${v}${T("% · звёзды")} <span class="mono">${FS[p][1]}-${FS[p][2]}</span> · ${COMBO[p].h.toLowerCase()}</li>`).join('')}</ul>
+  <p class="${ok?'okline':'warnline'}${T("\">У тебя подписано")} <b>${r.her}</b>. ${ok?T('Совпадает с расчётом.'):`${T("По этому методу больше всего")} ${PRU[top].toLowerCase()} — <b>${f[1]}-${f[2]}</b>.`} ${T("Переключи метод деления сверху, чтобы сравнить.")}</p>
+  <p>${COMBO[top].t}</p>${r.id==='R3'?T('<p class="small">Под этой комнатой проходит главная линия канализации — для сна это минус.</p>'):''}`}
+ else if(s.type==='drain'){const d=HOUSE.drains.find(x=>x.id===s.id);const b=bearing(d.x,d.y),p=palOf(b),m=mtnOf(b);const w=FS[p][2];
+  const kind={gt:T('Водосток с трапом (R.W.P / G.T)'),bigt:T('Трап с боковым вводом (B.I.G.T)'),dia:T('Узел канализации'),sew:T('Главная линия канализации')}[d.kind];const leak=[9,1,8].includes(w);
+  h=`<span class="eyebrow">${Math.round(b)}${T("° · гора")} ${m.zh} ${cr(m.code)} · ${PRU[p]}</span><h3>${kind}</h3>
+  <p>${T("Слив — это место, где вода уходит из дома. В фэн-шуй вода — это деньги, поэтому важно, какая")} <b>${T("водная звезда")}</b> ${T("стоит в секторе слива.")}</p>
+  <p>${T("Здесь водная")} <b>${w}</b> — ${STAR[w][0].toLowerCase()}. ${leak?T('Это благоприятная водная звезда, и через слив «утекают» деньги этого сектора.'):T('Это слабая или вредная водная звезда, и её уход из дома даже полезен.')}</p>
+  <h4>${T("Что делать")}</h4><ul class="recs">${leak?T('<li>Держать крышки закрытыми, сток чистым, без застоя</li><li>Посадить рядом кусты или поставить кадку с растением — «замок» на выход воды</li>'):T('<li>Держать в порядке — этого достаточно</li>')}</ul>
+  ${d.kind==='sew'?T('<p class="small">Главная линия идёт под комнатой 3 с северо-запада на северо-восток и дальше по улице на восток. Сток под жилой комнатой — минус для сна в ней.</p>'):''}`}
+ else if(s.type==='opening'){const [x,y]=HOUSE.opening;const b=bearing(x,y);h=`<span class="eyebrow">${Math.round(b)}° · ${mtnOf(b).zh} ${cr(mtnOf(b).code)}</span><h3>${T("Проём между кухнями")}</h3><p>${T("Прорублен в августе 2026 в несущей стене и соединил две части дома. По центру всего дома он лежит примерно на")} ${Math.round(b)}${T("° — на границе Юго-востока и Юга. В 2026 году на Юге годовая 5, поэтому выбранный удачный день был правильной защитой.")}</p><p class="small">${T("Дверь в проёме — межкомнатная, дом она не разделяет.")}</p>`}
+ else if(s.type==='hob'){const [x,y]=HOUSE.hobs[s.id];const b=bearing(x,y),p=palOf(b);h=`<span class="eyebrow">${Math.round(b)}° · ${mtnOf(b).zh} ${cr(mtnOf(b).code)} · ${PRU[p]}</span><h3>${T("Плита")} ${s.id===0?T('в кухне новой части'):T('в кухне старой части')}</h3><p>${s.id===0?T('Стоит рядом с центром дома (около метра), в секторе Север — это огонь в водном секторе возле сердца дома. Разберём в задаче про кухни.'):T('Стоит в секторе Юг (огонь в огненном секторе, звёзды 8-8). Разберём в задаче про кухни.')}</p>`}
+ else if(s.type==='door'){h=`<span class="eyebrow">${T("192° · Юг 3 · 丁")}</span><h3>${T("Главный вход")}</h3><p>${T("По нему считается карта дома: 8 период, фасад Юг 3, на входе")} <b>8-8</b> ${T("— «большое процветание». Сейчас здесь годовая")} <b>${ys.S}</b>${ys.S===5?T(' — Жёлтая пятёрка, нужен металл у входа'):''}.</p><p class="small">${T("Положение двери на плане приблизительное.")}</p>`}
+ c.innerHTML=h}
+function coverage(r){const cnt={};let n=0;for(let i=0;i<30;i++)for(let j=0;j<30;j++){const x=r.x+r.w*(i+.5)/30,y=r.y+r.h*(j+.5)/30;const p=palAt(x,y);cnt[p]=(cnt[p]||0)+1;n++}return Object.entries(cnt).map(([p,v])=>[p,Math.round(v*100/n)]).sort((a,b)=>b[1]-a[1]).filter(x=>x[1]>0)}
+function roomsIn(p){const list=HOUSE.rooms.map(r=>[r,coverage(r).find(x=>x[0]===p)]).filter(x=>x[1]&&x[1][1]>=10);return list.length?`<h4>${T("Комнаты в этом секторе")}</h4><ul class="clean">${list.map(([r,c])=>`<li>${r.name} — ${c[1]}%</li>`).join('')}</ul>`:''}
+
+// ----- activations list -----
+const ACTS=[['W2','MP','💞🧙📚🍑',T('Общая зона пары: Луань партнёра А; Благородный, Академик и Персик партнёра Б'),'g'],
+ ['SW3','M','📚🐎',T('Академик и Лошадь партнёра А — учёба, тексты, поездки'),'g'],
+ ['SW1','M','🧙',T('Благородный партнёра А (но здесь же Ша персика партнёра Б)'),'w'],
+ ['E2','M','🍑',T('Персик партнёра А — сектор 2-5, только коротко'),'w'],
+ ['SE3','M','💰',T('Доход Лу партнёра А — сектор Цзюэ Мин и 3-4'),'w'],
+ ['NE1','M','🧙',T('Благородный партнёра А (но здесь же её Ша)'),'w'],
+ ['S2','P','🍑💰',T('Персик по дню и Лу партнёра Б'),'w'],
+ ['NW3','P','🧙🐎',T('Благородный и Лошадь по дню партнёра Б (но Одиночество и 5-2)'),'w']];
+function renderActs(){const box=$('actList');
+ box.innerHTML=ACTS.map(a=>{const m=byCode(a[0]);const b=BR.indexOf(m.zh);const r=acts(b,a[1]);const first=r.find(x=>x.tier===1)||r.find(x=>x.tier===2);
+  const when=first?`${dateTxt(first.date)} · ${first.hours[0].label}`:T('нет в ближайшие 8 мес.');
+  return `<div class="act" data-code="${a[0]}" tabindex="0"><span class="ic">${a[2]}</span><span><b class="mono">${cr(a[0])} ${m.zh}</b> · ${a[1]==='MP'?T('пара'):PEOPLE[a[1]].name}</span><span class="st ${first?(a[4]==='g'?'g':'w'):'b'}">${when}</span><small>${a[3]}</small></div>`}).join('')+
+  T('<p class="small">Первая подходящая дата и час. Нажми на строку — откроется гора со всеми датами.</p>');
+ box.querySelectorAll('.act').forEach(r=>{const go=()=>{state.sel={type:'mtn',id:r.dataset.code};state.layer='st';save();render();$('card').scrollIntoView({behavior:'smooth',block:'nearest'})};r.addEventListener('click',go);r.addEventListener('keydown',e=>{if(e.key==='Enter')go()})})}
+
+// ----- legend key -----
+function renderKey(){const items=Object.entries(SINFO).map(([k,v])=>`<button class="key" data-k="${k}"><span>${v.icon}</span>${v.name}</button>`).join('');
+ $('keyList').innerHTML=items+T('<p class="small">Нажми на значок, чтобы прочитать, что он значит. На кольце буква в кружке показывает, чья звезда.</p>');
+ $('keyList').querySelectorAll('.key').forEach(b=>b.addEventListener('click',()=>{const s=ST.find(x=>x.k===b.dataset.k&&state.who.includes(x.who))||ST.find(x=>x.k===b.dataset.k);state.sel={type:'star',id:s.id};state.layer='st';save();render()}))}
+
+// ----- controls -----
+const $=id=>document.getElementById(id);
+document.querySelectorAll('[data-scope]').forEach(b=>b.addEventListener('click',()=>{state.scope=b.dataset.scope;if(['room','drain','opening','hob','door'].includes(state.sel.type)&&state.scope==='room')state.sel={type:'help'};if(state.sel.type==='bed'&&state.scope==='house')state.sel={type:'help'};save();render()}));
+document.querySelectorAll('[data-layer]').forEach(b=>b.addEventListener('click',()=>{state.layer=b.dataset.layer;save();render()}));
+$('date').value=state.date;$('who').value=state.who;$('method').value=state.method;$('her').value=state.her;
+$('date').addEventListener('change',()=>{if($('date').value){state.date=$('date').value;save();render()}});
+$('today').addEventListener('click',()=>{state.date=iso(new Date());$('date').value=state.date;save();render()});
+$('help').addEventListener('click',()=>{state.sel={type:'help'};save();render()});
+['who','method','her'].forEach(id=>$(id).addEventListener('change',()=>{state[id]=$(id).value;save();render()}));
+renderKey();render();
+if(window.matchMedia){const mq=matchMedia('(prefers-color-scheme: dark)');mq.addEventListener&&mq.addEventListener('change',render)}
+new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+window.__APP={state,render,ST,acts};
+})();
+
+</script>
+
+</body></html>
