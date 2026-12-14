@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Навара — запись на созвон</title>
+
+<!-- Шрифты сайта Навара. Если на сайте они уже подключены — эту строку не вставляйте. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  body { margin: 0; background: #FBF8F1; }
+
+/* ╔══════════════════════════════════════════════════════════════╗
+   ║  ВСТАВЛЯТЬ НА САЙТ ОТСЮДА — стили блока записи               ║
+   ╚══════════════════════════════════════════════════════════════╝
+   Все стили начинаются с #nv-book, поэтому они не влияют
+   на остальной сайт и сайт не влияет на них. */
+
+#nv-book {
+  --ink:    #1A1714;   /* основной текст      */
+  --ink-2:  #3D3730;   /* заголовки, кнопка   */
+  --muted:  #5B544B;   /* подписи             */
+  --line:   #E6DFD0;   /* рамки               */
+  --paper:  #FFFFFF;   /* карточка            */
+  --cream:  #FBF8F1;   /* фон                 */
+  --sand:   #F4ECDA;   /* выбранный / ховер   */
+  --gold:   #9A7428;   /* акцент              */
+  --gold-d: #7A5A1C;   /* ссылки              */
+  --warn:   #8C2B23;   /* ошибки              */
+
+  box-sizing: border-box;
+  font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+  color: var(--ink);
+  background: var(--cream);
+  padding: 56px 20px;
+  -webkit-font-smoothing: antialiased;
+}
+#nv-book *, #nv-book *::before, #nv-book *::after { box-sizing: border-box; }
+
+#nv-book .nv-wrap { max-width: 980px; margin: 0 auto; }
+
+#nv-book .nv-eyebrow {
+  font-size: 12px; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--gold); margin: 0 0 12px;
+}
+#nv-book h2 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 600; font-size: clamp(28px, 4vw, 40px);
+  line-height: 1.15; margin: 0 0 10px; color: var(--ink);
+}
+#nv-book .nv-lead { margin: 0 0 28px; color: var(--muted); font-size: 16px; line-height: 1.6; max-width: 52ch; }
+
+#nv-book .nv-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 20px; align-items: start; }
+@media (max-width: 860px) { #nv-book .nv-grid { grid-template-columns: 1fr; } #nv-book { padding: 40px 16px; } }
+
+#nv-book .nv-card {
+  background: var(--paper); border: 1px solid var(--line);
+  border-radius: 14px; padding: 20px;
+}
+
+/* ── календарь ─────────────────────────────────────────────── */
+#nv-book .nv-cal-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+#nv-book .nv-month {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 22px; font-weight: 600; text-transform: capitalize;
+}
+#nv-book .nv-nav { display: flex; gap: 6px; }
+#nv-book .nv-nav button {
+  width: 34px; height: 34px; border: 1px solid var(--line); background: var(--paper);
+  border-radius: 9px; cursor: pointer; font-size: 15px; color: var(--ink-2); line-height: 1;
+}
+#nv-book .nv-nav button:hover:not(:disabled) { background: var(--sand); }
+#nv-book .nv-nav button:disabled { opacity: .35; cursor: default; }
+
+#nv-book .nv-dow, #nv-book .nv-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+#nv-book .nv-dow span {
+  text-align: center; font-size: 11px; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--muted); padding-bottom: 6px;
+}
+#nv-book .nv-day {
+  aspect-ratio: 1 / 1; min-height: 40px;
+  border: 1px solid transparent; background: transparent; border-radius: 10px;
+  font-family: inherit; font-size: 15px; color: var(--ink);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 3px; cursor: pointer; padding: 0;
+}
+#nv-book .nv-day.is-free { border-color: var(--line); background: var(--cream); font-weight: 600; }
+#nv-book .nv-day.is-free:hover { background: var(--sand); border-color: var(--gold); }
+#nv-book .nv-day.is-off { color: #C2BAAD; cursor: default; }
+#nv-book .nv-day.is-empty { visibility: hidden; }
+#nv-book .nv-day.is-today { box-shadow: inset 0 0 0 1px var(--gold); }
+#nv-book .nv-day.is-sel { background: var(--ink-2); border-color: var(--ink-2); color: #FFF; }
+#nv-book .nv-day .nv-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--gold); }
+#nv-book .nv-day.is-sel .nv-dot { background: #D8B96A; }
+#nv-book .nv-day.is-off .nv-dot, #nv-book .nv-day:not(.is-free) .nv-dot { visibility: hidden; }
+
+#nv-book .nv-legend { margin-top: 14px; font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+/* ── слоты и форма ─────────────────────────────────────────── */
+#nv-book .nv-sub {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 20px; font-weight: 600; margin: 0 0 4px;
+}
+#nv-book .nv-hint { font-size: 13px; color: var(--muted); margin: 0 0 14px; line-height: 1.5; }
+
+#nv-book .nv-slots { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+#nv-book .nv-slot {
+  border: 1px solid var(--line); background: var(--cream); border-radius: 999px;
+  padding: 9px 15px; font-family: inherit; font-size: 14px; color: var(--ink); cursor: pointer;
+}
+#nv-book .nv-slot:hover { background: var(--sand); border-color: var(--gold); }
+#nv-book .nv-slot.is-sel { background: var(--ink-2); border-color: var(--ink-2); color: #FFF; }
+#nv-book .nv-slot[disabled] { opacity: .4; cursor: default; text-decoration: line-through; }
+
+#nv-book label { display: block; font-size: 13px; color: var(--muted); margin: 0 0 5px; }
+#nv-book input, #nv-book select, #nv-book textarea {
+  width: 100%; font-family: inherit; font-size: 15px; color: var(--ink);
+  background: var(--cream); border: 1px solid var(--line); border-radius: 10px;
+  padding: 11px 12px; margin-bottom: 14px;
+}
+#nv-book textarea { min-height: 84px; resize: vertical; }
+#nv-book input:focus, #nv-book select:focus, #nv-book textarea:focus,
+#nv-book button:focus-visible, #nv-book a:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+#nv-book .nv-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+
+#nv-book .nv-btn {
+  width: 100%; background: var(--ink-2); color: #FFF; border: 0; border-radius: 10px;
+  padding: 14px 18px; font-family: inherit; font-size: 15px; font-weight: 600; cursor: pointer;
+}
+#nv-book .nv-btn:hover:not(:disabled) { background: var(--ink); }
+#nv-book .nv-btn:disabled { opacity: .45; cursor: default; }
+
+#nv-book .nv-ghost {
+  display: inline-block; border: 1px solid var(--line); background: var(--paper);
+  border-radius: 10px; padding: 11px 16px; font-size: 14px; font-weight: 600;
+  color: var(--ink-2); text-decoration: none; cursor: pointer; font-family: inherit;
+}
+#nv-book .nv-ghost:hover { background: var(--sand); }
+
+#nv-book .nv-note { font-size: 12px; color: var(--muted); margin-top: 12px; line-height: 1.5; }
+#nv-book .nv-err { color: var(--warn); font-size: 13px; margin: -6px 0 12px; }
+
+#nv-book .nv-done { text-align: center; padding: 10px 0; }
+#nv-book .nv-done .nv-tick {
+  width: 48px; height: 48px; border-radius: 50%; background: var(--sand);
+  color: var(--gold-d); display: flex; align-items: center; justify-content: center;
+  font-size: 24px; margin: 0 auto 14px;
+}
+#nv-book .nv-done p { color: var(--muted); font-size: 14px; line-height: 1.6; }
+#nv-book .nv-done strong { color: var(--ink); }
+#nv-book .nv-actions { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 16px; }
+#nv-book .nv-hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<!-- ══ РАЗМЕТКА БЛОКА — вставлять вместе со стилями и скриптом ══ -->
+<section id="nv-book">
+  <div class="nv-wrap">
+    <p class="nv-eyebrow">Бесплатно · 20–30 минут</p>
+    <h2>Записаться на созвон с куратором</h2>
+    <p class="nv-lead">
+      Спокойный разговор без продажи: отвечаем на вопросы о практике и рассказываем,
+      как проходит первое занятие. Выберите удобный день и время.
+    </p>
+
+    <div class="nv-grid">
+      <!-- календарь -->
+      <div class="nv-card">
+        <div class="nv-cal-top">
+          <div class="nv-month" id="nv-month"></div>
+          <div class="nv-nav">
+            <button type="button" id="nv-prev" aria-label="Предыдущий месяц">‹</button>
+            <button type="button" id="nv-next" aria-label="Следующий месяц">›</button>
+          </div>
+        </div>
+        <div class="nv-dow">
+          <span>пн</span><span>вт</span><span>ср</span><span>чт</span><span>пт</span><span>сб</span><span>вс</span>
+        </div>
+        <div class="nv-days" id="nv-days"></div>
+        <p class="nv-legend" id="nv-legend"></p>
+      </div>
+
+      <!-- слоты + форма -->
+      <div class="nv-card">
+        <div id="nv-step-pick">
+          <p class="nv-sub" id="nv-pick-title">Выберите день</p>
+          <p class="nv-hint" id="nv-pick-hint">Дни с точкой — свободные для созвона.</p>
+          <div class="nv-slots" id="nv-slots"></div>
+        </div>
+
+        <form id="nv-form" class="nv-hidden" novalidate>
+          <p class="nv-sub">Ваши контакты</p>
+          <p class="nv-hint" id="nv-chosen"></p>
+
+          <label for="nv-name">Как к вам обращаться *</label>
+          <input id="nv-name" name="name" type="text" autocomplete="name" required>
+
+          <label for="nv-channel">Где вам удобно созвониться *</label>
+          <select id="nv-channel" name="channel">
+            <option value="Telegram">Telegram</option>
+            <option value="WhatsApp">WhatsApp</option>
+            <option value="E-mail">E-mail (напишем и договоримся)</option>
+          </select>
+
+          <label for="nv-contact">Ник в Telegram, телефон или e-mail *</label>
+          <input id="nv-contact" name="contact" type="text" required>
+
+          <label for="nv-msg">Вопрос или что-то важное о себе</label>
+          <textarea id="nv-msg" name="message"></textarea>
+
+          <input class="nv-hp" id="nv-hp" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+          <p class="nv-err nv-hidden" id="nv-err"></p>
+          <button class="nv-btn" type="submit" id="nv-submit">Записаться на созвон</button>
+          <p class="nv-note">Контакты нужны только для связи по созвону. Передавать их кому-либо мы не будем.</p>
+          <p class="nv-note"><button type="button" class="nv-ghost nv-hidden" id="nv-back"></button></p>
+        </form>
+
+        <div class="nv-done nv-hidden" id="nv-done">
+          <div class="nv-tick" aria-hidden="true">✓</div>
+          <p class="nv-sub">Заявка отправлена</p>
+          <p id="nv-done-text"></p>
+          <div class="nv-actions" id="nv-done-actions"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ╔════════════════════════════════════════════════════════════╗
+     ║  НАСТРОЙКИ — меняется только этот блок                      ║
+     ╚════════════════════════════════════════════════════════════╝ */
+  var CONFIG = {
+    // Часовой пояс, в котором указано время слотов ниже, и как он называется в тексте.
+    timeZone: 'Europe/Dublin',
+    tzLabel: 'Дублину',          // подставляется в «время по …»
+
+    // Свободное время по дням недели. 0 — воскресенье, 1 — понедельник … 6 — суббота.
+    // Пустой массив — в этот день созвонов нет.
+    hours: {
+      0: [],
+      1: ['18:30', '19:00', '19:30'],
+      2: ['18:30', '19:00', '19:30'],
+      3: ['18:30', '19:00', '19:30'],
+      4: ['18:30', '19:00', '19:30'],
+      5: [],
+      6: ['11:00', '11:30', '12:00']
+    },
+
+    // Занятые слоты и закрытые дни (можно закрыть день целиком).
+    busy:   ['2026-12-22T18:30'],
+    closed: ['2026-12-25', '2027-01-01'],
+
+    // За сколько часов до созвона закрывать запись и на сколько дней вперёд открыт календарь.
+    leadHours: 12,
+    horizonDays: 45,
+    callMinutes: 30,
+
+    // Куда уходит заявка.
+    // webhook — адрес, который принимает POST с JSON (бот-платформа, Google Apps Script, Make и т. п.).
+    // Если оставить пустым, заявка откроется сообщением в Telegram / WhatsApp / почте.
+    webhook: '',
+    telegram: '',                   // ник куратора без @, например 'navara_curator'
+    whatsapp: '',                   // телефон цифрами, например '353871234567'
+    email: 'hello@navarayoga.com'   // запасной канал
+  };
+
+  /* ── дальше менять ничего не нужно ───────────────────────────── */
+
+  var MONTHS = ['январь','февраль','март','апрель','май','июнь','июль','август','сентябрь','октябрь','ноябрь','декабрь'];
+  var MONTHS_OF = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+  var DOW = ['воскресенье','понедельник','вторник','среда','четверг','пятница','суббота'];
+
+  var $ = function (id) { return document.getElementById(id); };
+  var pad = function (n) { return String(n).padStart(2, '0'); };
+  var key = function (y, m, d) { return y + '-' + pad(m + 1) + '-' + pad(d); };
+
+  /* Смещение часового пояса для конкретного момента (учитывает летнее время). */
+  function tzOffsetMs(date, tz) {
+    var p = {};
+    new Intl.DateTimeFormat('en-US', {
+      timeZone: tz, hour12: false,
+      year: 'numeric', month: '2-digit', day: '2-digit',
+      hour: '2-digit', minute: '2-digit', second: '2-digit'
+    }).formatToParts(date).forEach(function (x) { p[x.type] = x.value; });
+    var h = p.hour === '24' ? 0 : +p.hour;
+    return Date.UTC(+p.year, +p.month - 1, +p.day, h, +p.minute, +p.second) - date.getTime();
+  }
+
+  /* Время «по Дублину» → настоящий момент времени. */
+  function zonedToDate(y, m, d, hh, mm, tz) {
+    var ts = Date.UTC(y, m, d, hh, mm);
+    for (var i = 0; i < 2; i++) ts = Date.UTC(y, m, d, hh, mm) - tzOffsetMs(new Date(ts), tz);
+    return new Date(ts);
+  }
+
+  var localTZ = (Intl.DateTimeFormat().resolvedOptions().timeZone) || '';
+  var sameTZ = !localTZ || localTZ === CONFIG.timeZone;
+
+  function localLabel(date) {
+    return new Intl.DateTimeFormat('ru-RU', { hour: '2-digit', minute: '2-digit', hour12: false }).format(date);
+  }
+  function tzCity() {
+    return CONFIG.tzLabel || CONFIG.timeZone.split('/').pop().replace('_', ' ');
+  }
+
+  /* Свободные слоты дня: [{ time, date, taken }] */
+  function slotsFor(y, m, d) {
+    var k = key(y, m, d);
+    if (CONFIG.closed.indexOf(k) !== -1) return [];
+    var dow = new Date(Date.UTC(y, m, d)).getUTCDay();
+    var list = CONFIG.hours[dow] || [];
+    var minTime = Date.now() + CONFIG.leadHours * 3600e3;
+    return list.map(function (t) {
+      var parts = t.split(':');
+      var date = zonedToDate(y, m, d, +parts[0], +parts[1], CONFIG.timeZone);
+      return { time: t, date: date, taken: CONFIG.busy.indexOf(k + 'T' + t) !== -1 };
+    }).filter(function (s) { return s.date.getTime() > minTime; });
+  }
+
+  /* ── состояние ─────────────────────────────────────────────── */
+  var today = new Date();
+  var view = { y: today.getFullYear(), m: today.getMonth() };
+  var sel = null;      // { y, m, d }
+  var slot = null;     // { time, date }
+
+  var firstMonth = new Date(today.getFullYear(), today.getMonth(), 1);
+  var lastDay = new Date(Date.now() + CONFIG.horizonDays * 864e5);
+  var lastMonth = new Date(lastDay.getFullYear(), lastDay.getMonth(), 1);
+
+  function renderCalendar() {
+    $('nv-month').textContent = MONTHS[view.m] + ' ' + view.y;
+    $('nv-prev').disabled = new Date(view.y, view.m, 1) <= firstMonth;
+    $('nv-next').disabled = new Date(view.y, view.m, 1) >= lastMonth;
+
+    var first = new Date(view.y, view.m, 1);
+    var shift = (first.getDay() + 6) % 7;               // неделя с понедельника
+    var total = new Date(view.y, view.m + 1, 0).getDate();
+    var box = $('nv-days');
+    box.innerHTML = '';
+
+    for (var i = 0; i < shift; i++) {
+      var hole = document.createElement('div');
+      hole.className = 'nv-day is-empty';
+      box.appendChild(hole);
+    }
+
+    for (var d = 1; d <= total; d++) {
+      var free = slotsFor(view.y, view.m, d).some(function (s) { return !s.taken; });
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'nv-day ' + (free ? 'is-free' : 'is-off');
+      if (key(view.y, view.m, d) === key(today.getFullYear(), today.getMonth(), today.getDate())) b.className += ' is-today';
+      if (sel && sel.y === view.y && sel.m === view.m && sel.d === d) b.className += ' is-sel';
+      b.innerHTML = '<span>' + d + '</span><span class="nv-dot"></span>';
+      b.setAttribute('aria-label', d + ' ' + MONTHS_OF[view.m] + (free ? ', есть свободное время' : ', нет записи'));
+      if (!free) { b.disabled = true; }
+      else {
+        (function (day) {
+          b.addEventListener('click', function () {
+            sel = { y: view.y, m: view.m, d: day };
+            slot = null;
+            renderCalendar();
+            renderSlots();
+            // на телефоне сразу показываем список времени
+            if (window.matchMedia('(max-width: 860px)').matches) {
+              $('nv-step-pick').scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+          });
+        })(d);
+      }
+      box.appendChild(b);
+    }
+
+    $('nv-legend').textContent = sameTZ
+      ? 'Время указано по ' + tzCity() + '. Дни с точкой — свободны.'
+      : 'Время показано по ' + tzCity() + ' и в вашем часовом поясе. Дни с точкой — свободны.';
+  }
+
+  function dayTitle(s) {
+    return s.d + ' ' + MONTHS_OF[s.m] + ', ' + DOW[new Date(s.y, s.m, s.d).getDay()];
+  }
+
+  function renderSlots() {
+    var box = $('nv-slots');
+    box.innerHTML = '';
+    if (!sel) {
+      $('nv-pick-title').textContent = 'Выберите день';
+      $('nv-pick-hint').textContent = 'Дни с точкой в календаре — свободные для созвона.';
+      return;
+    }
+    $('nv-pick-title').textContent = dayTitle(sel);
+    var list = slotsFor(sel.y, sel.m, sel.d);
+    $('nv-pick-hint').textContent = sameTZ
+      ? 'Время по ' + tzCity() + '. Разговор займёт 20–30 минут.'
+      : 'Слева — время по ' + tzCity() + ', в скобках — ваше местное.';
+
+    list.forEach(function (s) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'nv-slot' + (slot && slot.time === s.time ? ' is-sel' : '');
+      b.textContent = sameTZ ? s.time : s.time + ' (' + localLabel(s.date) + ')';
+      if (s.taken) { b.disabled = true; b.title = 'Время занято'; }
+      else b.addEventListener('click', function () { slot = s; openForm(); });
+      box.appendChild(b);
+    });
+  }
+
+  function openForm() {
+    $('nv-step-pick').classList.add('nv-hidden');
+    $('nv-form').classList.remove('nv-hidden');
+    var back = $('nv-back');
+    back.textContent = 'Выбрать другое время';
+    back.classList.remove('nv-hidden');
+    $('nv-chosen').textContent = dayTitle(sel) + ' · ' + slot.time + ' по ' + tzCity()
+      + (sameTZ ? '' : ' (у вас ' + localLabel(slot.date) + ')');
+    $('nv-name').focus();
+  }
+
+  $('nv-back').addEventListener('click', function () {
+    $('nv-form').classList.add('nv-hidden');
+    $('nv-step-pick').classList.remove('nv-hidden');
+    slot = null;
+    renderSlots();
+  });
+
+  $('nv-prev').addEventListener('click', function () {
+    view.m--; if (view.m < 0) { view.m = 11; view.y--; } renderCalendar();
+  });
+  $('nv-next').addEventListener('click', function () {
+    view.m++; if (view.m > 11) { view.m = 0; view.y++; } renderCalendar();
+  });
+
+  /* ── отправка ──────────────────────────────────────────────── */
+  function textOf(data) {
+    return 'Заявка на созвон — Навара\n'
+      + 'Когда: ' + data.when_label + '\n'
+      + 'Имя: ' + data.name + '\n'
+      + 'Связь: ' + data.channel + ' — ' + data.contact + '\n'
+      + (data.message ? 'Вопрос: ' + data.message + '\n' : '')
+      + 'Часовой пояс гостя: ' + (data.visitor_tz || '—');
+  }
+
+  function fallbackLink(data) {
+    var msg = encodeURIComponent(textOf(data));
+    if (CONFIG.telegram) return { href: 'https://t.me/' + CONFIG.telegram, label: 'Написать в Telegram' };
+    if (CONFIG.whatsapp) return { href: 'https://wa.me/' + CONFIG.whatsapp + '?text=' + msg, label: 'Отправить в WhatsApp' };
+    if (CONFIG.email) return { href: 'mailto:' + CONFIG.email + '?subject=' + encodeURIComponent('Заявка на созвон') + '&body=' + msg, label: 'Отправить письмом' };
+    return null;
+  }
+
+  function icsLink(data) {
+    function stamp(dt) { return dt.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z'; }
+    var end = new Date(slot.date.getTime() + CONFIG.callMinutes * 60000);
+    var ics = [
+      'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Navara//booking//RU', 'BEGIN:VEVENT',
+      'UID:' + Date.now() + '@navara',
+      'DTSTAMP:' + stamp(new Date()),
+      'DTSTART:' + stamp(slot.date),
+      'DTEND:' + stamp(end),
+      'SUMMARY:Созвон с куратором школы Навара',
+      'DESCRIPTION:' + textOf(data).replace(/\n/g, '\\n'),
+      'END:VEVENT', 'END:VCALENDAR'
+    ].join('\r\n');
+    return 'data:text/calendar;charset=utf-8,' + encodeURIComponent(ics);
+  }
+
+  $('nv-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    if ($('nv-hp').value) return;                       // ловушка для ботов
+
+    var name = $('nv-name').value.trim();
+    var contact = $('nv-contact').value.trim();
+    var err = $('nv-err');
+    if (!name || !contact) {
+      err.textContent = 'Заполните имя и контакт — иначе мы не сможем ответить.';
+      err.classList.remove('nv-hidden');
+      return;
+    }
+    err.classList.add('nv-hidden');
+
+    var data = {
+      name: name,
+      channel: $('nv-channel').value,
+      contact: contact,
+      message: $('nv-msg').value.trim(),
+      when_iso: slot.date.toISOString(),
+      when_label: dayTitle(sel) + ', ' + slot.time + ' по ' + tzCity(),
+      visitor_tz: localTZ,
+      source: location.href
+    };
+
+    var btn = $('nv-submit');
+    btn.disabled = true;
+    btn.textContent = 'Отправляем…';
+
+    var send = CONFIG.webhook
+      ? fetch(CONFIG.webhook, { method: 'POST', body: JSON.stringify(data) })
+      : Promise.reject(new Error('no webhook'));
+
+    send.then(function () { finish(data, true); })
+        .catch(function () { finish(data, false); });
+  });
+
+  function finish(data, sent) {
+    $('nv-form').classList.add('nv-hidden');
+    $('nv-done').classList.remove('nv-hidden');
+    $('nv-done-text').innerHTML = sent
+      ? 'Ждём вас <strong>' + data.when_label + '</strong>. Куратор подтвердит встречу в ' + data.channel + ' и напомнит за день до созвона.'
+      : 'Чтобы заявка точно дошла, отправьте её одним сообщением — текст уже готов.<br>Время: <strong>' + data.when_label + '</strong>.';
+
+    var box = $('nv-done-actions');
+    box.innerHTML = '';
+    if (!sent) {
+      var link = fallbackLink(data);
+      if (link) {
+        var a = document.createElement('a');
+        a.className = 'nv-ghost'; a.href = link.href; a.target = '_blank'; a.rel = 'noopener';
+        a.textContent = link.label;
+        box.appendChild(a);
+      }
+      var copy = document.createElement('button');
+      copy.type = 'button'; copy.className = 'nv-ghost'; copy.textContent = 'Скопировать текст';
+      copy.addEventListener('click', function () {
+        navigator.clipboard.writeText(textOf(data)).then(function () { copy.textContent = 'Скопировано'; });
+      });
+      box.appendChild(copy);
+    }
+    var ics = document.createElement('a');
+    ics.className = 'nv-ghost'; ics.href = icsLink(data); ics.download = 'navara-sozvon.ics';
+    ics.textContent = 'Добавить в календарь';
+    box.appendChild(ics);
+  }
+
+  renderCalendar();
+  renderSlots();
+})();
+</script>
+<!-- ══ ВСТАВЛЯТЬ ПО ЭТУ СТРОКУ ══ -->
+
+</body>
+</html>
